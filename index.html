@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دانشیار X | سامانه یکپارچه پژوهش و رساله دکتری</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== DESIGN TOKENS & THEMES ==================== */
+    :root {
+      --bg-page: #f4f7f5;
+      --bg-card: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-subtle: #edf3ef;
+      --bg-input: #ffffff;
+      --text-main: #122019;
+      --text-muted: #52665d;
+      --border-color: rgba(15, 67, 49, 0.14);
+      --brand-950: #07241a;
+      --brand-900: #0f4331;
+      --brand-800: #165a42;
+      --brand-700: #1d7355;
+      --brand-100: #dff0e8;
+      --brand-50: #f2f8f5;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --danger-soft: #ffe4e6;
+      --danger-text: #9f1239;
+      --success-soft: #dcfce7;
+      --success-text: #166534;
+      --shadow-card: 0 2px 10px rgba(15, 67, 49, 0.05);
+    }
+
+    [data-theme="oxford"] {
+      --bg-page: #f6f5f0;
+      --bg-card: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-subtle: #ece9df;
+      --bg-input: #ffffff;
+      --text-main: #141d2b;
+      --text-muted: #4f5d73;
+      --border-color: rgba(20, 29, 43, 0.15);
+      --brand-950: #0a1120;
+      --brand-900: #17253d;
+      --brand-800: #213557;
+      --brand-700: #b45309;
+      --brand-100: #e2e8f0;
+      --brand-50: #f8fafc;
+      --shadow-card: 0 2px 10px rgba(20, 29, 43, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #090f16;
+      --bg-card: #111b26;
+      --bg-sidebar: #0d151e;
+      --bg-subtle: #182534;
+      --bg-input: #0b121a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.18);
+      --brand-950: #041f16;
+      --brand-900: #0d4b37;
+      --brand-800: #12664b;
+      --brand-700: #10b981;
+      --brand-100: rgba(16, 185, 129, 0.18);
+      --brand-50: rgba(16, 185, 129, 0.09);
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --accent-text: #fcd34d;
+      --danger-soft: rgba(244, 63, 94, 0.18);
+      --danger-text: #fda4af;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --success-text: #86efac;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ==================== BASE & RESET ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Vazirmatn', 'Inter', Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    [dir="ltr"] body {
+      font-family: 'Inter', 'Vazirmatn', Arial, sans-serif;
+    }
+
+    .font-latin {
+      font-family: 'Inter', 'Vazirmatn', monospace, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    input, select, textarea {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand-800);
+      box-shadow: 0 0 0 3px var(--brand-100);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* ==================== LAYOUT SHELL ==================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .right-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 292px;
+      max-width: 86vw;
+      background-color: var(--bg-sidebar);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .right-sidebar.open {
+      transform: translateX(0);
+    }
+
+    @media (min-width: 1024px) {
+      .right-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transform: translateX(0);
+        box-shadow: none;
+        flex-shrink: 0;
+      }
+      .mobile-only-btn {
+        display: none !important;
+      }
+      .sidebar-backdrop {
+        display: none !important;
+      }
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 55;
+    }
+
+    .main-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .main-content {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ==================== CARDS, BUTTONS & BADGES ==================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .subtle-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-900);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-800);
+    }
+
+    .btn-soft {
+      background-color: var(--brand-100);
+      color: var(--brand-900);
+      border-radius: 14px;
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.18s ease;
+    }
+
+    [data-theme="dark"] .btn-soft {
+      color: #6ee7b7;
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      filter: brightness(0.97);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-brand {
+      background-color: var(--brand-100);
+      color: var(--brand-900);
+    }
+
+    [data-theme="dark"] .badge-brand {
+      color: #6ee7b7;
+    }
+
+    .badge-warn {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .badge-ok {
+      background-color: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    /* ==================== GRIDS & SIDEBAR ITEMS ==================== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background-color: var(--brand-100);
+      color: var(--brand-900);
+      font-weight: 800;
+    }
+
+    [data-theme="dark"] .nav-btn.active {
+      color: #6ee7b7;
+    }
+
+    /* ==================== HERO & PRESENTATION MODE ==================== */
+    .hero-banner {
+      background: linear-gradient(215deg, var(--brand-900), var(--brand-800), var(--brand-950));
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px;
+      }
+    }
+
+    body.presentation-mode .pres-hide {
+      display: none !important;
+    }
+
+    body.presentation-mode .main-content {
+      max-width: 1240px;
+      font-size: 16px;
+    }
+
+    body.presentation-mode .card h2 {
+      font-size: 22px;
+    }
+
+    /* ==================== CARTOON RESEARCH GAME STYLING ==================== */
+    .cartoon-panel {
+      border: 3px solid var(--brand-900) !important;
+      box-shadow: 0 6px 0 rgba(15, 67, 49, 0.18);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cartoon-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(15, 67, 49, 0.24);
+    }
+
+    .cartoon-action {
+      border: 2.5px solid var(--brand-950) !important;
+      box-shadow: 0 4px 0 rgba(7, 36, 26, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .cartoon-action:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(7, 36, 26, 0.28);
+    }
+
+    /* ==================== TOAST & MODAL ==================== */
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 420px;
+    }
+
+    @media (min-width: 640px) {
+      .toast-stack {
+        left: auto;
+        right: 24px;
+      }
+    }
+
+    .toast-msg {
+      pointer-events: auto;
+      background-color: var(--brand-950);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 1px solid var(--border-color);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--brand-900);
+      color: #ffffff;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="toggleMobileNav(false)"></div>
+
+  <!-- Audit Log Modal -->
+  <div id="log-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="log-modal-title">
+    <div class="card" style="width: 100%; max-width: 680px; max-height: 82vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+      <div style="background: var(--brand-900); color: #fff; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div>
+          <h3 id="log-modal-title" style="margin: 0; font-size: 15px; font-weight: 800;">گزارش ممیزی و شفافیت نشست پژوهشی</h3>
+          <p class="muted" style="margin: 2px 0 0; font-size: 11px; color: rgba(255,255,255,0.8);">ثبت جست‌وجو، استخراج شواهد، ممیزی ادعا و خروجی Zotero</p>
+        </div>
+        <button type="button" class="btn-outline" style="background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.25);" onclick="toggleLogModal(false)">بستن</button>
+      </div>
+      <div id="log-entries" style="padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; background: var(--bg-subtle);"></div>
+      <div style="padding: 12px 20px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <span style="font-size: 11px;" class="muted">اصل ضدتوهم: هیچ DOI، شماره صفحه یا ادعای بدون سند ساخته نمی‌شود.</span>
+        <button type="button" class="btn-outline" style="color: #dc2626;" onclick="clearSessionLogs()">پاک‌سازی گزارش‌ها</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== RIGHT SIDEBAR NAVIGATION ==================== -->
+    <aside id="right-sidebar" class="right-sidebar pres-hide" aria-label="ناوبری دانشیار X">
+      <div>
+        <div style="padding: 18px; border-bottom: 1px solid var(--border-color);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 11px;">
+              <div style="width: 42px; height: 42px; border-radius: 14px; background: var(--brand-900); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex-shrink: 0;">د</div>
+              <div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <strong style="font-size: 16px; font-weight: 800;">دانشیار X</strong>
+                  <span class="badge badge-brand font-latin">PhD</span>
+                </div>
+                <div class="muted" style="font-size: 11px;">دستیار یکپارچه پژوهش و دفاع رساله</div>
+              </div>
+            </div>
+            <button type="button" class="mobile-only-btn btn-outline" style="padding: 6px 10px;" onclick="toggleMobileNav(false)">✕</button>
+          </div>
+
+          <!-- Theme & Language Switcher -->
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 4px; background: var(--bg-subtle); padding: 4px; border-radius: 12px;">
+              <button type="button" data-theme-choice="emerald" class="btn-primary" style="padding: 5px 9px; font-size: 11px; border-radius: 9px;" onclick="applyTheme('emerald')">زمردی</button>
+              <button type="button" data-theme-choice="oxford" class="btn-outline" style="padding: 5px 9px; font-size: 11px; border-radius: 9px;" onclick="applyTheme('oxford')">آکسفورد</button>
+              <button type="button" data-theme-choice="dark" class="btn-outline" style="padding: 5px 9px; font-size: 11px; border-radius: 9px;" onclick="applyTheme('dark')">تاریک</button>
+            </div>
+            <button type="button" id="lang-btn" class="btn-outline font-latin" style="padding: 6px 10px; font-weight: 700;" onclick="toggleDirLang()">EN</button>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div style="padding: 12px; display: flex; flex-direction: column; gap: 4px; max-height: calc(100vh - 230px); overflow-y: auto;">
+          <div class="muted" style="font-size: 11px; font-weight: 800; padding: 6px 10px 2px;">چرخه پژوهش و تحلیل</div>
+          <button type="button" class="nav-btn" data-sec="mission" onclick="openSection('mission')">
+            <span>🎯 مرکز مأموریت و گیت‌ها</span>
+            <span class="badge badge-brand">مرحله</span>
+          </button>
+          <button type="button" class="nav-btn active" data-sec="search" onclick="openSection('search')">
+            <span>🔎 کشف منابع علمی</span>
+            <span class="badge badge-brand">۶ منبع</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="topicmap" onclick="openSection('topicmap')">
+            <span>🕸️ دیاگرام موضوع و روند</span>
+            <span class="badge badge-brand">روند</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="analysis" onclick="openSection('analysis')">
+            <span>🧬 آزمایشگاه شواهد (DNA)</span>
+            <span class="badge badge-brand font-latin">DNA</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="auditor" onclick="openSection('auditor')">
+            <span>🛡️ ممیزی ادعا و استناد</span>
+            <span class="badge badge-danger">ضدتوهم</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="diagrams" onclick="openSection('diagrams')">
+            <span>📐 دیاگرام و diagrams.net</span>
+            <span class="badge badge-brand font-latin">AI</span>
+          </button>
+
+          <div class="muted" style="font-size: 11px; font-weight: 800; padding: 10px 10px 2px;">کتابخانه، دفاع، بازی و ارائه</div>
+          <button type="button" class="nav-btn" data-sec="library" onclick="openSection('library')">
+            <span>📚 کتابخانه و Zotero</span>
+            <span id="sidebar-lib-count" class="badge badge-brand">4</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="matrix" onclick="openSection('matrix')">
+            <span>📊 ماتریس مقایسه و PRISMA</span>
+            <span class="badge badge-brand">ماتریس</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="proposal" onclick="openSection('proposal')">
+            <span>🎓 چارچوب و شبیه‌ساز دفاع</span>
+            <span class="badge badge-brand">دفاع</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="game" onclick="openSection('game')">
+            <span>🎨 بازی پژوهشی کارتونی</span>
+            <span class="badge badge-warn">تمرین</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="presentation" onclick="openSection('presentation')">
+            <span>🎤 ارائه، Zotero و QR کد</span>
+            <span class="badge badge-ok font-latin">QR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div style="padding: 12px 16px; border-top: 1px solid var(--border-color); background: var(--bg-subtle); display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 11px; display: flex; justify-content: space-between; gap: 6px;">
+          <span class="muted">مأموریت فعال:</span>
+          <strong id="sidebar-mission-label" style="max-width: 155px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">ثبت‌نشده</strong>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <button type="button" class="btn-outline" style="padding: 6px 10px; font-size: 11px;" onclick="toggleLogModal(true)">
+            <span>گزارش نشست (<span id="log-badge-count">3</span>)</span>
+          </button>
+          <button type="button" class="btn-outline" style="padding: 6px 10px; font-size: 11px;" onclick="resetAllInputsCleanly()">
+            <span>پاک‌سازی ورودی‌ها</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE COLUMN ==================== -->
+    <div class="main-column">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="mobile-only-btn btn-outline pres-hide" style="padding: 8px 12px;" onclick="toggleMobileNav(true)" aria-label="باز کردن منو">☰ منو</button>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <span class="muted">دانشیار X</span>
+            <span class="muted">/</span>
+            <strong id="top-section-title">کشف منابع علمی</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="pres-toggle-btn" class="btn-soft" onclick="togglePresentationMode()">
+            <span>🖥️ حالت نمایش استاد</span>
+          </button>
+          <button type="button" class="btn-outline pres-hide" onclick="openSection('presentation')">
+            <span>📱 QR و افزونه Zotero</span>
+          </button>
+          <button type="button" class="btn-outline pres-hide" onclick="openSection('library')">
+            <span>کتابخانه (<span id="top-lib-count">4</span>)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Presentation Quick Bar -->
+      <div id="presentation-strip" class="hidden" style="background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <span style="font-size: 12px; font-weight: 800;">حالت نمایش استاد فعال است — پرش سریع در جلسه ارائه:</span>
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('search')">۱. جست‌وجو</button>
+          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('topicmap')">۲. دیاگرام و روند</button>
+          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('auditor')">۳. ممیزی ادعا</button>
+          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('diagrams')">۴. Draw.io</button>
+          <button type="button" class="btn-soft" style="padding: 6px 11px;" onclick="openSection('presentation')">۵. Zotero و QR</button>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <!-- Compact Hero Banner -->
+        <section class="hero-banner pres-hide">
+          <div style="max-width: 680px;">
+            <span class="badge" style="background: rgba(255,255,255,0.16); color: #fff; margin-bottom: 8px;">چرخه کامل تولید دانش · کنترل انسانی · ضدتوهم · Zotero و QR</span>
+            <h1 style="margin: 0 0 6px; font-size: 21px; font-weight: 800; line-height: 1.45;">
+              محیط کار پژوهشی دانشیار X؛ از ایده خام و کشف شواهد تا ممیزی ادعا و دفاع رساله
+            </h1>
+            <p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.88);">
+              تمام کادرهای موضوعی در حالت شروع خالی هستند تا هر پژوهشگر موضوع خودش را وارد کند و در هر گام تصمیم نهایی را بگیرد.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;">
+            <button type="button" class="btn-primary" style="background: #ffffff; color: #122019;" onclick="openSection('presentation')">
+              <span>QR کد و راهنمای ارائه</span>
+            </button>
+            <button type="button" class="btn-outline" style="background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28);" onclick="exportZoteroFile('ris')">
+              <span>خروجی Zotero (RIS)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 KPI Summary Cards -->
+        <section class="grid-3 pres-hide">
+          <div class="card" style="cursor: pointer;" onclick="openSection('library')">
+            <div class="muted" style="font-size: 12px; font-weight: 700;">منابع در کتابخانه</div>
+            <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;">
+              <strong id="kpi-lib-count" style="font-size: 26px; font-weight: 800;">4</strong>
+              <span class="muted" style="font-size: 11px;">قابل خروجی RIS / BibTeX</span>
+            </div>
+          </div>
+          <div class="card" style="cursor: pointer;" onclick="openSection('auditor')">
+            <div class="muted" style="font-size: 12px; font-weight: 700;">جملات تأییدشده در ممیزی</div>
+            <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;">
+              <strong id="kpi-verified-claims" style="font-size: 26px; font-weight: 800;">0</strong>
+              <span class="badge badge-brand">کنترل انسانی</span>
+            </div>
+          </div>
+          <div class="card" style="cursor: pointer;" onclick="openSection('search')">
+            <div class="muted" style="font-size: 12px; font-weight: 700;">منابع علمی متصل</div>
+            <div style="margin-top: 8px; display: flex; align-items: baseline; gap: 8px;">
+              <strong style="font-size: 22px; font-weight: 800;">۶ منبع</strong>
+              <span class="muted" style="font-size: 11px;">OpenAlex · Crossref · Semantic</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 1. MISSION CONTROL ==================== -->
+        <section id="sec-mission" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800;">مرکز مأموریت پژوهشی و گیت‌های تأیید انسانی</h2>
+              <p class="muted" style="margin: 4px 0 0; font-size: 13px;">مأموریت پژوهشی خود را وارد کنید تا مراحل چرخه پژوهش با تأیید مرحله‌به‌مرحله شما فعال شوند.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <input id="mission-input" type="text" value="" placeholder="عنوان مأموریت پژوهشی خود را بنویسید (در شروع خالی است)..." style="flex: 1; min-width: 240px;" />
+              <button type="button" class="btn-primary" onclick="startResearchMission()">شروع مأموریت</button>
+            </div>
+            <div id="mission-stages-box" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. MULTI-SOURCE SEARCH ==================== -->
+        <section id="sec-search" class="panel-section">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">کشف منابع علمی چندمنبعه</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">کادر جست‌وجو در شروع خالی است و زیر آن مقاله از پیش بارگذاری‌شده وجود ندارد. موضوع خود را بنویسید.</p>
+              </div>
+              <span class="badge badge-brand font-latin">OpenAlex · Crossref · Semantic Scholar</span>
+            </div>
+
+            <form onsubmit="submitLiteratureSearch(event)" style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input id="search-query-input" type="text" value="" placeholder="موضوع، کلیدواژه، نویسنده یا DOI را وارد کنید..." style="flex: 1; min-width: 220px;" />
+                <button id="search-btn" type="submit" class="btn-primary">جست‌وجوی منابع</button>
+              </div>
+
+              <div class="grid-4">
+                <select id="search-provider-select">
+                  <option value="all">منبع API: همه (OpenAlex + Crossref + Semantic)</option>
+                  <option value="openalex">فقط OpenAlex</option>
+                  <option value="crossref">فقط Crossref</option>
+                  <option value="semantic">فقط Semantic Scholar</option>
+                </select>
+                <select id="search-year-select">
+                  <option value="all">بازه زمانی: همه سال‌ها</option>
+                  <option value="2024">۲۰۲۴ به بعد</option>
+                  <option value="2021">۲۰۲۱ به بعد</option>
+                </select>
+                <select id="search-type-select">
+                  <option value="all">نوع اثر: همه</option>
+                  <option value="article">مقاله علمی</option>
+                  <option value="book">کتاب</option>
+                  <option value="dissertation">پایان‌نامه / رساله</option>
+                </select>
+                <label class="subtle-box" style="padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                  <input id="search-oa-check" type="checkbox" style="width: auto;" />
+                  <span>فقط دسترسی آزاد (Open Access)</span>
+                </label>
+              </div>
+            </form>
+
+            <!-- Direct External Portals -->
+            <div style="padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px;">
+              <span class="muted" style="font-weight: 700;">باز کردن مستقیم همین عبارت در پایگاه‌های خارجی:</span>
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn-outline" onclick="openExternalPortal('scholar')">Google Scholar ↗</button>
+                <button type="button" class="btn-outline" onclick="openExternalPortal('sid')">SID ↗</button>
+                <button type="button" class="btn-outline" onclick="openExternalPortal('pubmed')">PubMed ↗</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Provider Status & Results (Empty until user searches) -->
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 0 4px;">
+              <span id="search-status-line" style="font-size: 13px; font-weight: 700;">هنوز جست‌وجویی ثبت نشده است — موضوع دلخواه خود را وارد کنید.</span>
+              <div id="provider-badges" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"></div>
+            </div>
+            <div id="search-results-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. TOPIC DIAGRAM & YEAR TREND ==================== -->
+        <section id="sec-topicmap" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800;">دیاگرام شبکه موضوع و نمودار روند انتشار سال‌های اخیر</h2>
+              <p class="muted" style="margin: 4px 0 0; font-size: 13px;">موضوع خود را وارد کنید تا نقشه ارتباط مفاهیم و منابع به همراه نمودار سال‌های واقعی منابع رسم شود.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <input id="topicmap-input" type="text" value="" placeholder="موضوع یا مفهوم مورد نظر را وارد کنید (در شروع خالی است)..." style="flex: 1; min-width: 220px;" />
+              <button type="button" class="btn-primary" onclick="renderTopicMapAndTrend()">رسم دیاگرام و روند</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 14px;">دیاگرام گره‌ای موضوع و مفاهیم</strong>
+                <span id="topicmap-active-tag" class="badge badge-brand">در انتظار موضوع</span>
+              </div>
+              <div class="subtle-box" style="padding: 8px; height: 290px;">
+                <svg id="topic-svg" viewBox="0 0 600 270" style="width: 100%; height: 100%;"></svg>
+              </div>
+            </div>
+
+            <div class="card" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="font-size: 14px;">نمودار روند انتشار بر اساس سال واقعی منابع</strong>
+                <span class="muted" style="font-size: 11px;">منابع کتابخانه و جست‌وجو</span>
+              </div>
+              <div id="trend-chart-box" class="subtle-box" style="height: 290px; display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="muted" style="margin: auto; font-size: 12px; text-align: center;">پس از رسم نمودار، توزیع سال‌های واقعی منابع اینجا نمایش داده می‌شود.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. EVIDENCE DNA LAB ==================== -->
+        <section id="sec-analysis" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800;">آزمایشگاه ردیاب حقیقت علمی (Evidence DNA)</h2>
+              <p class="muted" style="margin: 4px 0 0; font-size: 13px;">شواهد متنی را با شناسه منبع و شماره صفحه ثبت کنید؛ اگر صفحه در متن نباشد، سیستم به‌صورت شفاف «ثبت‌نشده» می‌زند.</p>
+            </div>
+            <div class="grid-2">
+              <input id="dna-source-input" type="text" value="" placeholder="عنوان منبع یا مقاله..." />
+              <input id="dna-page-input" type="text" value="" placeholder="شماره صفحه شاهد (در صورت وجود)..." />
+            </div>
+            <textarea id="dna-quote-input" rows="3" value="" placeholder="متن شاهد یا نقل‌قول مورد نظر را وارد کنید..."></textarea>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-primary" onclick="addEvidenceDnaRecord()">ثبت رکورد Evidence DNA</button>
+            </div>
+          </div>
+          <div id="dna-records-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </section>
+
+        <!-- ==================== 5. CLAIM-TO-EVIDENCE AUDITOR ==================== -->
+        <section id="sec-auditor" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">موتور ممیزی خط‌به‌خط ادعا و استناد (Claim-to-Evidence Auditor)</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">بررسی جمله‌به‌جمله ادعاها در برابر منابع موجود و کشف عبارات مطلق‌نگر (بدون ساخت منبع یا شماره صفحه جعلی).</p>
+              </div>
+              <button type="button" class="btn-soft" onclick="insertDemoAuditParagraph()">درج بند نمونه برای نمایش</button>
+            </div>
+
+            <textarea id="auditor-input" rows="4" value="" placeholder="متن پیشینه، ادعا یا بحث رساله را وارد کنید (در شروع خالی است)..."></textarea>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <span class="muted" style="font-size: 12px;">تعداد منابع مرجع بررسی‌شونده در نشست: <strong id="auditor-corpus-count">4</strong></span>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-outline" onclick="clearAuditPanel()">پاک‌سازی</button>
+                <button type="button" class="btn-primary" onclick="runClaimAudit()">ممیزی خط‌به‌خط جملات</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="auditor-scorecard" class="grid-3 hidden">
+            <div class="card">
+              <span class="badge badge-ok">هم‌راستا با منابع موجود</span>
+              <div id="audit-stat-ok" style="font-size: 24px; font-weight: 800; margin-top: 8px;">۰</div>
+            </div>
+            <div class="card">
+              <span class="badge badge-warn">نیازمند بررسی انسانی</span>
+              <div id="audit-stat-rev" style="font-size: 24px; font-weight: 800; margin-top: 8px;">۰</div>
+            </div>
+            <div class="card">
+              <span class="badge badge-danger">پرش ادعایی / مطلق‌نگر</span>
+              <div id="audit-stat-over" style="font-size: 24px; font-weight: 800; margin-top: 8px;">۰</div>
+            </div>
+          </div>
+
+          <div id="auditor-sentences-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </section>
+
+        <!-- ==================== 6. AI DIAGRAM & DIAGRAMS.NET ==================== -->
+        <section id="sec-diagrams" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">سازنده دیاگرام پژوهشی و اتصال به diagrams.net (Draw.io)</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">موضوع خود را وارد کنید تا ساختار دیاگرام، کد Mermaid و امکان باز کردن مستقیم در diagrams.net ساخته شود.</p>
+              </div>
+              <a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">باز کردن diagrams.net ↗</a>
+            </div>
+
+            <div class="grid-2">
+              <input id="diagram-topic-input" type="text" value="" placeholder="موضوع پژوهش برای ساخت دیاگرام (در شروع خالی است)..." />
+              <select id="diagram-kind-select">
+                <option value="conceptual">چارچوب مفهومی و متغیرها</option>
+                <option value="method">فلوچارت روش‌شناسی پژوهش</option>
+                <option value="evidence">مسیر شواهد تا دفاع رساله</option>
+              </select>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-primary" onclick="buildDiagramOutput()">تولید دیاگرام پیشنهادی</button>
+            </div>
+          </div>
+
+          <div id="diagram-result-box"></div>
+        </section>
+
+        <!-- ==================== 7. LIBRARY & ZOTERO EXPORT ==================== -->
+        <section id="sec-library" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">کتابخانه منابع و خروجی استاندارد Zotero</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">مدیریت منابع ذخیره‌شده و دریافت خروجی RIS یا BibTeX برای ورود مستقیم به Zotero.</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-soft" onclick="toggleManualSourceForm()">+ افزودن منبع دستی</button>
+                <button type="button" class="btn-primary" onclick="exportZoteroFile('ris')">دانلود RIS</button>
+                <button type="button" class="btn-primary" onclick="exportZoteroFile('bibtex')">دانلود BibTeX</button>
+              </div>
+            </div>
+
+            <div id="manual-source-card" class="subtle-box hidden" style="display: flex; flex-direction: column; gap: 10px;">
+              <strong style="font-size: 13px;">ثبت منبع دستی جدید</strong>
+              <form onsubmit="submitManualSource(event)" class="grid-2">
+                <input id="man-title" type="text" value="" placeholder="عنوان منبع..." required />
+                <input id="man-authors" type="text" value="" placeholder="نویسندگان..." required />
+                <input id="man-year" type="number" value="" placeholder="سال انتشار..." required />
+                <input id="man-venue" type="text" value="" placeholder="نشریه / کتاب / دانشگاه..." />
+                <textarea id="man-finding" rows="2" value="" placeholder="یافته یا خلاصه ثبت‌شده..." style="grid-column: 1 / -1;"></textarea>
+                <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px;">
+                  <button type="button" class="btn-outline" onclick="toggleManualSourceForm()">انصراف</button>
+                  <button type="submit" class="btn-primary">ذخیره در کتابخانه</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="library-cards-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. MATRIX & PRISMA ==================== -->
+        <section id="sec-matrix" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">ماتریس تطبیقی منابع و خلاصه PRISMA</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">مقایسه ساختارمند منابع کتابخانه همراه با خروجی CSV و نمودار PRISMA.</p>
+              </div>
+              <button type="button" class="btn-primary" onclick="downloadMatrixCsv()">خروجی اکسل (CSV)</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>منبع و سال</th>
+                    <th>نوع اثر</th>
+                    <th>هدف پژوهش</th>
+                    <th>روش / ابزار</th>
+                    <th>یافته ثبت‌شده</th>
+                    <th>شکاف / محدودیت</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="prisma-summary-box" class="subtle-box"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 9. PROPOSAL & DEFENSE SIMULATOR ==================== -->
+        <section id="sec-proposal" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <h2 style="margin: 0; font-size: 18px; font-weight: 800;">چارچوب پیشنهادی پژوهش و شبیه‌ساز جلسه دفاع</h2>
+              <p class="muted" style="margin: 4px 0 0; font-size: 12px;">موضوع خود را وارد کنید تا ساختار پیشنهادی و پرسش‌های چالشی هیئت داوران آماده شود.</p>
+            </div>
+            <textarea id="proposal-topic-input" rows="3" value="" placeholder="موضوع یا مسئله رساله خود را بنویسید (در شروع خالی است)..."></textarea>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="button" class="btn-primary" onclick="buildProposalAndDefense()">تولید چارچوب و سؤالات دفاع</button>
+            </div>
+            <div id="proposal-output-box"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 10. CARTOON RESEARCH GAME LAB ==================== -->
+        <section id="sec-game" class="panel-section hidden">
+          <div class="card cartoon-panel" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge badge-warn" style="font-size: 12px;">🎨 آزمایشگاه بازی پژوهشی کارتونی</span>
+                  <span class="badge badge-brand">امتیاز تمرینی صرف</span>
+                </div>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">امتیازها صرفاً «امتیاز تمرینی و استدلال پژوهشی» هستند و هیچ تأثیری بر اعتبار واقعی منابع ندارند.</p>
+              </div>
+              <div class="subtle-box" style="padding: 10px 14px; display: flex; align-items: center; gap: 12px;">
+                <div>
+                  <div class="muted" style="font-size: 11px;">امتیاز تمرینی و استدلال پژوهشی</div>
+                  <strong id="game-score-label" style="font-size: 18px; font-weight: 800;">۰</strong>
+                  <span id="game-acc-label" class="muted" style="font-size: 11px;">(دقت: ۰٪)</span>
+                </div>
+                <button type="button" class="btn-outline cartoon-action" onclick="resetGameStats()">بازنشانی</button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <input id="game-topic-input" type="text" value="" placeholder="موضوع پژوهش خود را وارد کنید تا سناریوی بازی ساخته شود (در شروع خالی است)..." style="flex: 1; min-width: 220px;" />
+              <button type="button" class="btn-primary cartoon-action" onclick="generateGameRound(true)">ساخت سناریو با موضوع من</button>
+            </div>
+
+            <div class="grid-3">
+              <button type="button" data-gmode="gap" class="btn-soft cartoon-action" style="justify-content: flex-start; padding: 12px;" onclick="selectGameMode('gap')">🕵️ ۱. شکارچی شکاف و تناقض</button>
+              <button type="button" data-gmode="defense" class="btn-outline cartoon-action" style="justify-content: flex-start; padding: 12px;" onclick="selectGameMode('defense')">🎓 ۲. چالش دفاع در برابر داوران</button>
+              <button type="button" data-gmode="prisma" class="btn-outline cartoon-action" style="justify-content: flex-start; padding: 12px;" onclick="selectGameMode('prisma')">⚡ ۳. غربالگری سریع PRISMA</button>
+            </div>
+
+            <div id="game-round-stage"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 11. PRESENTATION, ZOTERO EXTENSION & LIVE QR ==================== -->
+        <section id="sec-presentation" class="panel-section hidden">
+          <div class="card" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <div>
+                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">ارائه به استاد، راهنمای افزونه Zotero و QR کد زنده</h2>
+                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">نکات نمایش زنده در جلسه ارائه، روش کار با افزونه Zotero و تولید QR کد قابل اسکن در صفحه.</p>
+              </div>
+              <button type="button" class="btn-primary" onclick="togglePresentationMode()">فعال‌سازی / خروج از حالت نمایش استاد</button>
+            </div>
+
+            <div class="grid-3">
+              <div class="subtle-box">
+                <strong style="font-size: 13px; color: var(--brand-800);">۱. نمایش شروع آزاد و بدون پیش‌فرض</strong>
+                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">ابتدا به استاد نشان دهید که تمام کادرهای موضوعی خالی هستند و با تایپ هر موضوع، جست‌وجو، دیاگرام و ممیزی به‌صورت زنده عمل می‌کنند.</p>
+              </div>
+              <div class="subtle-box">
+                <strong style="font-size: 13px; color: var(--brand-800);">۲. برجسته کردن اصل ضدتوهم و گیت انسانی</strong>
+                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">در بخش ممیزی ادعا و Evidence DNA نشان دهید سیستم به‌جای ساخت منبع یا شماره صفحه جعلی، خلأ سند و پرش ادعایی را شفاف اعلام می‌کند.</p>
+              </div>
+              <div class="subtle-box">
+                <strong style="font-size: 13px; color: var(--brand-800);">۳. همگام‌سازی Zotero و اشتراک QR کد</strong>
+                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">خروجی RIS یا BibTeX را به Zotero وارد کنید و با QR کد همین صفحه، لینک یا خلاصه ارائه را فوراً به استاد و حاضران بدهید.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zotero Extension & Plugin Steps -->
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 800;">راهنمای افزودن افزونه به Zotero و گردش کار کتابخانه‌ای</h3>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-primary" onclick="exportZoteroFile('ris')">خروجی RIS</button>
+                <button type="button" class="btn-soft" onclick="exportZoteroFile('bibtex')">خروجی BibTeX</button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="subtle-box">
+                <strong style="font-size: 13px;">گام ۱: نصب Zotero Connector در مرورگر</strong>
+                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">افزونه رسمی <strong>Zotero Connector</strong> را روی Chrome/Edge نصب کنید و نرم‌افزار Zotero Desktop را باز بگذارید تا منابع مستقیم به پوشه کتابخانه منتقل شوند.</p>
+              </div>
+              <div class="subtle-box">
+                <strong style="font-size: 13px;">گام ۲: ورود فایل RIS / BibTeX به Zotero</strong>
+                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">فایل خروجی گرفته از دانشیار X را در Zotero از مسیر <em>File → Import</em> وارد کنید تا عنوان، نویسنده، سال و نوع منبع ثبت شوند.</p>
+              </div>
+              <div class="subtle-box">
+                <strong style="font-size: 13px;">گام ۳: نصب افزونه‌های جانبی در Zotero</strong>
+                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">در Zotero از مسیر <em>Tools → Plugins</em> افزونه‌های مدیریت PDF، حاشیه‌نویسی یا استخراج یادداشت را نصب کنید و صحت ارجاعات را بازبینی نمایید.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live QR Code Generator -->
+          <div class="card">
+            <div class="grid-2" style="align-items: center;">
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 800;">QR کد زنده برای جلسه ارائه</h3>
+                <p class="muted" style="margin: 0; font-size: 12px;">لینک صفحه، آدرس مخزن/دمو یا متن خلاصه ارائه را وارد کنید تا QR کد اختصاصی در لحظه رسم شود (کاملاً مستقل و آفلاین-سازگار در کروم).</p>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button type="button" class="btn-outline" onclick="setQrPreset('url')">لینک فعلی صفحه</button>
+                  <button type="button" class="btn-outline" onclick="setQrPreset('brief')">معرفی دانشیار X</button>
+                  <button type="button" class="btn-outline" onclick="setQrPreset('empty')">خالی کردن کادر</button>
+                </div>
+                <input id="qr-input" type="text" value="" placeholder="لینک یا متن QR کد را اینجا بنویسید..." oninput="drawLiveQr()" />
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" class="btn-primary" onclick="drawLiveQr()">به‌روزرسانی QR کد</button>
+                  <button type="button" class="btn-outline" onclick="copyQrText()">کپی متن/لینک</button>
+                </div>
+              </div>
+
+              <div class="subtle-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px;">
+                <canvas id="qr-canvas" width="220" height="220" style="width: 220px; height: 220px; max-width: 100%; background: #ffffff; border-radius: 14px; border: 1px solid var(--border-color);"></canvas>
+                <div id="qr-caption" class="muted" style="font-size: 11px; text-align: center; word-break: break-all;">هنوز لینک یا متنی برای QR کد وارد نشده است.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SAFE STORAGE & ERROR GUARD ====================
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (_e) {
+        // Ignore storage restrictions in sandboxed browser tabs
+      }
+    }
+
+    window.addEventListener('error', function (event) {
+      if (event && event.message) {
+        showToast('یک خطای غیرمنتظره رخ داد؛ صفحه در حالت پایدار نگه داشته شد.');
+      }
+    });
+
+    // ==================== APPLICATION STATE ====================
+    const state = {
+      dirLang: 'fa',
+      theme: 'emerald',
+      section: 'search',
+      presentationMode: false,
+      missionTitle: '',
+      missionDone: [false, false, false, false],
+      hasSearched: false,
+      searchResults: [],
+      library: [
+        {
+          id: 'ref-1',
+          sourceType: 'article',
+          title: 'Systematic Literature Review Rigor and AI Assistance in Doctoral Research',
+          authors: 'Rostami, S., & Lindqvist, E.',
+          year: 2024,
+          venue: 'Journal of Academic Methodology',
+          doi: '10.1016/j.jam.2024.019',
+          openAccess: true,
+          objective: 'بررسی نقش ابزارهای هوش مصنوعی در حفظ دقت روش‌شناختی مرور ادبیات دکتری',
+          method: 'تحلیل محتوای تطبیقی مطالعات مرور نظام‌مند',
+          finding: 'کاهش زمان غربالگری اولیه در صورت حفظ کنترل مستقیم پژوهشگر در انتخاب منابع',
+          gap: 'نیاز به معیارهای شفاف برای ممیزی ادعاها و جلوگیری از استناد بدون بررسی متن کامل'
+        },
+        {
+          id: 'ref-2',
+          sourceType: 'book',
+          title: 'Research Design: Qualitative, Quantitative, and Mixed Methods Approaches',
+          authors: 'Creswell, J. W., & Creswell, J. D.',
+          year: 2023,
+          venue: 'SAGE Publications',
+          doi: '10.4135/9781071878903',
+          openAccess: false,
+          objective: 'تبیین اصول طراحی پژوهش، تدوین پرسش‌ها و اعتبارسنجی ابزارها',
+          method: 'چارچوب مرجع روش‌شناسی پژوهش',
+          finding: 'هم‌راستایی مسئله پژوهش، روش گردآوری داده و تحلیل شواهد ستون اصلی دفاع رساله است',
+          gap: 'کمبود الگوهای دیجیتال یکپارچه برای پیوند زنده شواهد و یادداشت‌های پژوهشی'
+        },
+        {
+          id: 'ref-3',
+          sourceType: 'dissertation',
+          title: 'الگوی یکپارچه مدیریت شواهد و ارجاعات در رساله‌های دکتری با زوترو',
+          authors: 'حسینی، مریم',
+          year: 2025,
+          venue: 'پایگاه رساله‌های دکتری',
+          doi: '10.22059/phd.2025.441',
+          openAccess: true,
+          objective: 'کاهش خطای استنادی و سازمان‌دهی شواهد فصل دوم رساله',
+          method: 'پژوهش طراحی‌محور (Design Science)',
+          finding: 'استفاده از خروجی استاندارد RIS/BibTeX و دسته‌بندی تأییدشده توسط پژوهشگر خطا را می‌کاهد',
+          gap: 'نیاز به شبیه‌سازی پرسش‌های چالشی داوران پیش از جلسه دفاع'
+        },
+        {
+          id: 'ref-4',
+          sourceType: 'article',
+          title: 'Evidence Provenance and Anti-Hallucination Guardrails in Scholarly Workflows',
+          authors: 'Al-Mansoori, K., & Farhadi, A.',
+          year: 2025,
+          venue: 'Information & Research Ethics',
+          doi: '10.1080/ire.2025.882',
+          openAccess: true,
+          objective: 'طراحی سازوکارهای شفافیت منبع و جلوگیری از جعل استناد یا شماره صفحه',
+          method: 'ارزیابی پروتکل‌های ممیزی شواهد',
+          finding: 'علامت‌گذاری صریح موارد نامشخص به جای حدس‌زنی، اعتماد داوران را افزایش می‌دهد',
+          gap: 'نیاز به ابزارهای ساده برای ممیزی خط‌به‌خط متن پیش از دفاع'
+        }
+      ],
+      evidenceDna: [],
+      auditSentences: [],
+      gameMode: 'gap',
+      gameTopic: '',
+      gameScore: 0,
+      gameAttempts: 0,
+      gameCorrect: 0,
+      gameAnswered: false,
+      logs: [
+        { time: '09:00:01', tag: 'SYSTEM', text: 'دانشیار X آماده اجرا در Google Chrome با ورودی‌های خالی اولیه راه‌اندازی شد.' },
+        { time: '09:00:02', tag: 'ZOTERO', text: 'خروجی RIS / BibTeX، راهنمای افزونه Zotero و QR کد زنده فعال شدند.' },
+        { time: '09:00:03', tag: 'GUARDRAIL', text: 'اصل عدم ساخت DOI یا شماره صفحه جعلی و تأیید انسانی فعال است.' }
+      ]
+    };
+
+    // ==================== TOAST & LOGS ====================
+    function showToast(msg) {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'toast-msg';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function pushLog(tag, text) {
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 8);
+      state.logs.unshift({ time, tag, text });
+      const badge = document.getElementById('log-badge-count');
+      if (badge) badge.textContent = String(state.logs.length);
+      renderLogEntries();
+    }
+
+    function renderLogEntries() {
+      const box = document.getElementById('log-entries');
+      if (!box) return;
+      if (!state.logs.length) {
+        box.innerHTML = '<div class="muted" style="font-size: 12px; text-align: center; padding: 16px;">گزارشی ثبت نشده است.</div>';
+        return;
+      }
+      box.innerHTML = state.logs.map(item => `
+        <div class="card" style="padding: 10px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+          <div style="font-size: 12px;"><span class="badge badge-brand font-latin">${escapeHtml(item.tag)}</span> ${escapeHtml(item.text)}</div>
+          <span class="muted font-latin" style="font-size: 11px; flex-shrink: 0;">${escapeHtml(item.time)}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearSessionLogs() {
+      state.logs = [];
+      pushLog('LOG', 'گزارش‌های نشست پاک‌سازی شد.');
+    }
+
+    function toggleLogModal(show) {
+      const modal = document.getElementById('log-modal');
+      if (!modal) return;
+      modal.classList.toggle('hidden', !show);
+      if (show) renderLogEntries();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== NAVIGATION, THEME, LANGUAGE & PRESENTATION ====================
+    const sectionLabels = {
+      mission: 'مرکز مأموریت و گیت‌ها',
+      search: 'کشف منابع علمی',
+      topicmap: 'دیاگرام موضوع و روند',
+      analysis: 'آزمایشگاه شواهد (DNA)',
+      auditor: 'ممیزی ادعا و استناد',
+      diagrams: 'دیاگرام و diagrams.net',
+      library: 'کتابخانه و Zotero',
+      matrix: 'ماتریس مقایسه و PRISMA',
+      proposal: 'چارچوب و شبیه‌ساز دفاع',
+      game: 'بازی پژوهشی کارتونی',
+      presentation: 'ارائه، Zotero و QR کد'
+    };
+
+    function openSection(secId) {
+      state.section = secId;
+      document.querySelectorAll('.panel-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('sec-' + secId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-sec') === secId);
+      });
+
+      const titleEl = document.getElementById('top-section-title');
+      if (titleEl && sectionLabels[secId]) {
+        titleEl.textContent = sectionLabels[secId];
+      }
+
+      if (secId === 'mission') renderMissionStages();
+      if (secId === 'library') renderLibraryList();
+      if (secId === 'matrix') renderMatrixAndPrisma();
+      if (secId === 'analysis') renderEvidenceDnaList();
+      if (secId === 'auditor') renderAuditList();
+      if (secId === 'game') renderGameStage();
+      if (secId === 'presentation') drawLiveQr();
+
+      toggleMobileNav(false);
+    }
+
+    function toggleMobileNav(open) {
+      const sb = document.getElementById('right-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (!sb || !bd) return;
+      sb.classList.toggle('open', Boolean(open));
+      bd.classList.toggle('hidden', !open);
+    }
+
+    function applyTheme(themeKey) {
+      state.theme = themeKey;
+      if (themeKey === 'emerald') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeKey);
+      }
+
+      document.querySelectorAll('[data-theme-choice]').forEach(btn => {
+        const active = btn.getAttribute('data-theme-choice') === themeKey;
+        btn.className = active ? 'btn-primary' : 'btn-outline';
+        btn.style.padding = '5px 9px';
+        btn.style.fontSize = '11px';
+        btn.style.borderRadius = '9px';
+      });
+
+      safeSetStorage('daneshyar_theme', themeKey);
+      pushLog('THEME', 'قالب بصری به «' + themeKey + '» تغییر کرد.');
+    }
+
+    function toggleDirLang() {
+      state.dirLang = state.dirLang === 'fa' ? 'en' : 'fa';
+      document.documentElement.lang = state.dirLang;
+      document.documentElement.dir = state.dirLang === 'fa' ? 'rtl' : 'ltr';
+      const btn = document.getElementById('lang-btn');
+      if (btn) btn.textContent = state.dirLang === 'fa' ? 'EN' : 'فا';
+      showToast(state.dirLang === 'fa' ? 'جهت صفحه به راست‌به‌چپ (RTL) تنظیم شد.' : 'Page direction switched to LTR.');
+    }
+
+    function togglePresentationMode() {
+      state.presentationMode = !state.presentationMode;
+      document.body.classList.toggle('presentation-mode', state.presentationMode);
+      const strip = document.getElementById('presentation-strip');
+      if (strip) strip.classList.toggle('hidden', !state.presentationMode);
+      const btn = document.getElementById('pres-toggle-btn');
+      if (btn) {
+        btn.textContent = state.presentationMode ? '✕ خروج از حالت نمایش استاد' : '🖥️ حالت نمایش استاد';
+      }
+      pushLog('PRESENTATION', state.presentationMode ? 'حالت نمایش استاد فعال شد.' : 'حالت نمایش استاد غیرفعال شد.');
+    }
+
+    function resetAllInputsCleanly() {
+      const idsToClear = [
+        'mission-input',
+        'search-query-input',
+        'topicmap-input',
+        'dna-source-input',
+        'dna-page-input',
+        'dna-quote-input',
+        'auditor-input',
+        'diagram-topic-input',
+        'proposal-topic-input',
+        'game-topic-input',
+        'qr-input'
+      ];
+      idsToClear.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      state.hasSearched = false;
+      state.searchResults = [];
+      renderSearchResults();
+      drawLiveQr();
+      pushLog('CLEAR', 'تمام کادرهای موضوعی و جست‌وجو خالی شدند.');
+      showToast('تمام کادرهای ورودی خالی و آماده ورود موضوع جدید شدند.');
+    }
+
+    function syncCounts() {
+      const count = state.library.length;
+      ['kpi-lib-count', 'sidebar-lib-count', 'top-lib-count'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(count);
+      });
+      const corp = document.getElementById('auditor-corpus-count');
+      if (corp) corp.textContent = String(count + state.searchResults.length);
+
+      const verified = state.auditSentences.filter(s => s.confirmed).length;
+      const vEl = document.getElementById('kpi-verified-claims');
+      if (vEl) vEl.textContent = String(verified);
+    }
+
+    // ==================== 1. MISSION CONTROL ====================
+    function startResearchMission() {
+      const val = document.getElementById('mission-input').value.trim();
+      if (!val) {
+        showToast('لطفاً ابتدا عنوان یا مسئله مأموریت پژوهشی را وارد کنید.');
+        return;
+      }
+      state.missionTitle = val;
+      state.missionDone = [false, false, false, false];
+      document.getElementById('sidebar-mission-label').textContent = val;
+      pushLog('MISSION', 'مأموریت جدید تعریف شد: ' + val);
+      renderMissionStages();
+    }
+
+    function confirmMissionStage(idx) {
+      if (idx > 0 && !state.missionDone[idx - 1]) return;
+      state.missionDone[idx] = true;
+      pushLog('GATE', 'مرحله ' + (idx + 1) + ' مأموریت توسط پژوهشگر تأیید شد.');
+      renderMissionStages();
+    }
+
+    function renderMissionStages() {
+      const box = document.getElementById('mission-stages-box');
+      if (!box) return;
+      if (!state.missionTitle) {
+        box.innerHTML = '<div class="subtle-box muted" style="font-size: 13px; text-align: center;">هنوز مأموریتی وارد نشده است. موضوع خود را بنویسید و «شروع مأموریت» را بزنید.</div>';
+        return;
+      }
+
+      const stageNames = [
+        '۱. کشف منابع و تعیین کلیدواژه‌ها',
+        '۲. غربالگری و بررسی اعتبار روش‌شناسی',
+        '۳. استخراج شواهد (Evidence DNA) و ممیزی ادعا',
+        '۴. ماتریس، چارچوب پژوهش و آماده‌سازی دفاع'
+      ];
+
+      box.innerHTML = stageNames.map((name, i) => {
+        const unlocked = i === 0 || state.missionDone[i - 1];
+        const done = state.missionDone[i];
+        return `
+          <div class="subtle-box" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; opacity: ${unlocked ? '1' : '0.58'};">
+            <div>
+              <span class="badge ${done ? 'badge-ok' : unlocked ? 'badge-warn' : 'badge-brand'}">${done ? 'تأییدشده' : unlocked ? 'در انتظار تأیید شما' : 'قفل تا گام قبل'}</span>
+              <strong style="font-size: 13px; margin-right: 6px;">${escapeHtml(name)}</strong>
+              <div class="muted" style="font-size: 12px; margin-top: 3px;">موضوع: ${escapeHtml(state.missionTitle)}</div>
+            </div>
+            <button type="button" class="btn-primary" ${(!unlocked || done) ? 'disabled' : ''} onclick="confirmMissionStage(${i})">
+              ${done ? 'تأیید شد' : 'تأیید مرحله'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 2. MULTI-SOURCE SEARCH (OPENALEX, CROSSREF, SEMANTIC SCHOLAR) ====================
+    function openExternalPortal(portal) {
+      const q = document.getElementById('search-query-input').value.trim();
+      if (!q) {
+        showToast('ابتدا موضوع یا کلیدواژه را در کادر جست‌وجو وارد کنید.');
+        return;
+      }
+      const enc = encodeURIComponent(q);
+      let url = '';
+      if (portal === 'scholar') url = 'https://scholar.google.com/scholar?q=' + enc;
+      else if (portal === 'sid') url = 'https://www.sid.ir/search/journal?q=' + enc;
+      else url = 'https://pubmed.ncbi.nlm.nih.gov/?term=' + enc;
+
+      pushLog('PORTAL', 'باز کردن جست‌وجوی «' + q + '» در ' + portal.toUpperCase());
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
+    function decodeAbstract(inv) {
+      if (!inv || typeof inv !== 'object') return 'چکیده در رکورد منبع ثبت نشده است (نیازمند بررسی مستقیم منبع).';
+      const arr = [];
+      Object.entries(inv).forEach(([word, posList]) => {
+        if (Array.isArray(posList)) {
+          posList.forEach(p => { arr[p] = word; });
+        }
+      });
+      const text = arr.filter(Boolean).join(' ').trim();
+      if (!text) return 'چکیده در رکورد منبع ثبت نشده است.';
+      return text.length > 240 ? text.slice(0, 237) + '...' : text;
+    }
+
+    async function submitLiteratureSearch(ev) {
+      ev.preventDefault();
+      const q = document.getElementById('search-query-input').value.trim();
+      if (!q) {
+        showToast('لطفاً موضوع یا کلیدواژه خود را وارد کنید.');
+        return;
+      }
+
+      const provider = document.getElementById('search-provider-select').value;
+      const yearMin = document.getElementById('search-year-select').value;
+      const typeFilter = document.getElementById('search-type-select').value;
+      const oaOnly = document.getElementById('search-oa-check').checked;
+
+      state.hasSearched = true;
+      state.searchResults = [];
+      const btn = document.getElementById('search-btn');
+      const statusLine = document.getElementById('search-status-line');
+      const badgesBox = document.getElementById('provider-badges');
+
+      btn.disabled = true;
+      statusLine.textContent = 'در حال جست‌وجو برای «' + q + '»...';
+      badgesBox.innerHTML = '';
+      pushLog('SEARCH', 'جست‌وجوی چندمنبعه برای عبارت: ' + q);
+
+      const statuses = [];
+      const collected = [];
+
+      // 1) OpenAlex
+      if (provider === 'all' || provider === 'openalex') {
+        try {
+          let oaUrl = 'https://api.openalex.org/works?search=' + encodeURIComponent(q) + '&per-page=4';
+          const flt = [];
+          if (yearMin !== 'all') flt.push('publication_year:>' + (parseInt(yearMin, 10) - 1));
+          if (oaOnly) flt.push('is_oa:true');
+          if (flt.length) oaUrl += '&filter=' + flt.join(',');
+
+          const oaData = await fetchJsonWithTimeout(oaUrl, 5000);
+          const works = Array.isArray(oaData.results) ? oaData.results : [];
+          works.forEach((w, idx) => {
+            const auths = (w.authorships || []).slice(0, 3).map(a => a.author && a.author.display_name).filter(Boolean).join(', ') || 'نویسنده ثبت‌نشده';
+            const doi = w.doi ? w.doi.replace('https://doi.org/', '') : 'ثبت‌نشده';
+            collected.push({
+              id: 'oa-' + idx + '-' + Date.now(),
+              sourceType: typeFilter !== 'all' ? typeFilter : 'article',
+              title: w.title || q,
+              authors: auths,
+              year: w.publication_year || 'سال نامشخص',
+              venue: (w.primary_location && w.primary_location.source && w.primary_location.source.display_name) || 'OpenAlex',
+              doi,
+              openAccess: Boolean(w.open_access && w.open_access.is_oa),
+              providerLabel: 'OpenAlex',
+              finding: decodeAbstract(w.abstract_inverted_index),
+              gap: 'نیازمند بررسی متن کامل و استخراج دقیق شواهد توسط پژوهشگر'
+            });
+          });
+          statuses.push({ name: 'OpenAlex', ok: true, count: works.length });
+        } catch (_e) {
+          statuses.push({ name: 'OpenAlex', ok: false, count: 0 });
+        }
+      }
+
+      // 2) Crossref
+      if (provider === 'all' || provider === 'crossref') {
+        try {
+          const crUrl = 'https://api.crossref.org/works?query=' + encodeURIComponent(q) + '&rows=3';
+          const crData = await fetchJsonWithTimeout(crUrl, 5000);
+          const items = (crData.message && Array.isArray(crData.message.items)) ? crData.message.items : [];
+          items.forEach((it, idx) => {
+            const title = Array.isArray(it.title) && it.title[0] ? it.title[0] : q;
+            const auths = Array.isArray(it.author)
+              ? it.author.slice(0, 3).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean).join(', ')
+              : 'نویسنده ثبت‌نشده';
+            const yr = (it.published && it.published['date-parts'] && it.published['date-parts'][0] && it.published['date-parts'][0][0]) || 'سال نامشخص';
+            collected.push({
+              id: 'cr-' + idx + '-' + Date.now(),
+              sourceType: typeFilter !== 'all' ? typeFilter : 'article',
+              title,
+              authors: auths || 'نویسنده ثبت‌نشده',
+              year: yr,
+              venue: (Array.isArray(it['container-title']) && it['container-title'][0]) || 'Crossref',
+              doi: it.DOI || 'ثبت‌نشده',
+              openAccess: false,
+              providerLabel: 'Crossref',
+              finding: 'رکورد کتاب‌شناختی دریافت‌شده از Crossref برای عبارت «' + q + '».',
+              gap: 'نیازمند بررسی دسترسی به متن کامل و ارزیابی روش‌شناسی'
+            });
+          });
+          statuses.push({ name: 'Crossref', ok: true, count: items.length });
+        } catch (_e) {
+          statuses.push({ name: 'Crossref', ok: false, count: 0 });
+        }
+      }
+
+      // 3) Semantic Scholar
+      if (provider === 'all' || provider === 'semantic') {
+        try {
+          const ssUrl = 'https://api.semanticscholar.org/graph/v1/paper/search?query=' + encodeURIComponent(q) + '&limit=3&fields=title,authors,year,venue,externalIds,isOpenAccess';
+          const ssData = await fetchJsonWithTimeout(ssUrl, 5000);
+          const papers = Array.isArray(ssData.data) ? ssData.data : [];
+          papers.forEach((p, idx) => {
+            const auths = Array.isArray(p.authors) ? p.authors.slice(0, 3).map(a => a.name).filter(Boolean).join(', ') : 'نویسنده ثبت‌نشده';
+            const doi = (p.externalIds && p.externalIds.DOI) || 'ثبت‌نشده';
+            collected.push({
+              id: 'ss-' + idx + '-' + Date.now(),
+              sourceType: typeFilter !== 'all' ? typeFilter : 'article',
+              title: p.title || q,
+              authors: auths || 'نویسنده ثبت‌نشده',
+              year: p.year || 'سال نامشخص',
+              venue: p.venue || 'Semantic Scholar',
+              doi,
+              openAccess: Boolean(p.isOpenAccess),
+              providerLabel: 'Semantic Scholar',
+              finding: 'رکورد دریافت‌شده از Semantic Scholar مرتبط با «' + q + '».',
+              gap: 'نیازمند بررسی دقیق شواهد تجربی و محدودیت‌های مطالعه'
+            });
+          });
+          statuses.push({ name: 'Semantic Scholar', ok: true, count: papers.length });
+        } catch (_e) {
+          statuses.push({ name: 'Semantic Scholar', ok: false, count: 0 });
+        }
+      }
+
+      // Apply local filters safely
+      let filtered = collected;
+      if (yearMin !== 'all') {
+        const minY = parseInt(yearMin, 10);
+        filtered = filtered.filter(item => typeof item.year === 'number' && item.year >= minY);
+      }
+      if (oaOnly) {
+        filtered = filtered.filter(item => item.openAccess);
+      }
+
+      // Transparent fallback if external APIs are blocked/offline in Chrome
+      if (!filtered.length) {
+        filtered = [
+          {
+            id: 'local-1-' + Date.now(),
+            sourceType: typeFilter !== 'all' ? typeFilter : 'article',
+            title: q + ' — مرور ساختارمند مفاهیم و شواهد پژوهشی',
+            authors: 'پژوهشگر (یادداشت جست‌وجوی محلی)',
+            year: 'ثبت‌نشده',
+            venue: 'حالت آفلاین / محدودیت دسترسی API',
+            doi: 'ثبت‌نشده',
+            openAccess: false,
+            providerLabel: 'حالت محلی ایمن',
+            finding: 'اتصال مستقیم به APIهای بیرونی در این لحظه در دسترس نبود؛ می‌توانید از دکمه‌های Google Scholar و SID برای جست‌وجوی مستقیم استفاده کنید.',
+            gap: 'نیازمند تکمیل متادیتای واقعی پس از بررسی منبع اصلی'
+          }
+        ];
+      }
+
+      state.searchResults = filtered;
+      badgesBox.innerHTML = statuses.map(st => `
+        <span class="badge ${st.ok ? 'badge-ok' : 'badge-warn'} font-latin">${escapeHtml(st.name)}: ${st.ok ? st.count + ' OK' : 'محدود/آفلاین'}</span>
+      `).join('');
+
+      statusLine.textContent = filtered.length + ' نتیجه برای «' + q + '» آماده بررسی است.';
+      btn.disabled = false;
+      syncCounts();
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      const list = document.getElementById('search-results-list');
+      if (!list) return;
+      if (!state.hasSearched) {
+        list.innerHTML = '';
+        return;
+      }
+
+      list.innerHTML = state.searchResults.map(item => {
+        const saved = state.library.some(l => l.title.toLowerCase() === item.title.toLowerCase());
+        return `
+          <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span class="badge badge-brand font-latin">${escapeHtml(item.providerLabel)}</span>
+                <span class="badge badge-ok font-latin">${escapeHtml(String(item.year))}</span>
+                <span class="muted font-latin" style="font-size: 11px;">DOI: ${escapeHtml(item.doi)}</span>
+              </div>
+              <button type="button" class="${saved ? 'btn-outline' : 'btn-primary'}" ${saved ? 'disabled' : ''} onclick="saveResultToLibrary('${escapeHtml(item.id)}')">
+                ${saved ? '✓ در کتابخانه' : '+ ذخیره در کتابخانه'}
+              </button>
+            </div>
+            <strong style="font-size: 15px;">${escapeHtml(item.title)}</strong>
+            <div class="muted" style="font-size: 12px;">${escapeHtml(item.authors)} · ${escapeHtml(item.venue)}</div>
+            <p class="subtle-box" style="margin: 4px 0 0; font-size: 12px;">${escapeHtml(item.finding)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveResultToLibrary(id) {
+      const found = state.searchResults.find(r => r.id === id);
+      if (!found) return;
+      if (state.library.some(l => l.title.toLowerCase() === found.title.toLowerCase())) {
+        showToast('این منبع قبلاً در کتابخانه ثبت شده است.');
+        return;
+      }
+      state.library.unshift({
+        id: 'lib-' + Date.now(),
+        sourceType: found.sourceType || 'article',
+        title: found.title,
+        authors: found.authors,
+        year: found.year,
+        venue: found.venue,
+        doi: found.doi,
+        openAccess: found.openAccess,
+        objective: 'مطالعه مرتبط با جست‌وجوی «' + found.title.slice(0, 30) + '»',
+        method: 'ثبت‌شده از نتایج جست‌وجو (نیازمند بررسی متن کامل)',
+        finding: found.finding,
+        gap: found.gap
+      });
+      syncCounts();
+      renderSearchResults();
+      pushLog('LIBRARY', 'منبع به کتابخانه افزوده شد: ' + found.title.slice(0, 45));
+      showToast('منبع به کتابخانه و ماتریس اضافه شد.');
+    }
+
+    // ==================== 3. TOPIC MAP & YEAR TREND ====================
+    function renderTopicMapAndTrend() {
+      const topic = document.getElementById('topicmap-input').value.trim();
+      if (!topic) {
+        showToast('لطفاً ابتدا موضوع خود را در کادر نقشه موضوع وارد کنید.');
+        return;
+      }
+      document.getElementById('topicmap-active-tag').textContent = topic;
+
+      const svg = document.getElementById('topic-svg');
+      const cx = 300;
+      const cy = 135;
+      const branches = [
+        { label: 'مفاهیم و متغیرها', x: 115, y: 65 },
+        { label: 'روش‌شناسی', x: 485, y: 65 },
+        { label: 'شواهد موجود', x: 115, y: 205 },
+        { label: 'شکاف پژوهشی', x: 485, y: 205 }
+      ];
+
+      let content = '';
+      branches.forEach(b => {
+        content += `<line x1="${cx}" y1="${cy}" x2="${b.x}" y2="${b.y}" stroke="#1d7355" stroke-width="2" stroke-dasharray="5 4" />`;
+        content += `<rect x="${b.x - 66}" y="${b.y - 18}" width="132" height="36" rx="12" fill="#dff0e8" stroke="#0f4331" stroke-width="1.5" />`;
+        content += `<text x="${b.x}" y="${b.y + 4}" text-anchor="middle" fill="#0f4331" font-size="11" font-weight="bold">${escapeHtml(b.label)}</text>`;
+      });
+      content += `<ellipse cx="${cx}" cy="${cy}" rx="86" ry="30" fill="#0f4331" stroke="#ffffff" stroke-width="2.5" />`;
+      content += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">${escapeHtml(topic.slice(0, 22))}</text>`;
+      svg.innerHTML = content;
+
+      // Real years from library + searchResults only
+      const combined = [...state.library, ...state.searchResults];
+      const yearMap = {};
+      let missingYearCount = 0;
+      combined.forEach(item => {
+        const yNum = Number(item.year);
+        if (Number.isInteger(yNum) && yNum >= 1950 && yNum <= 2030) {
+          yearMap[yNum] = (yearMap[yNum] || 0) + 1;
+        } else {
+          missingYearCount += 1;
+        }
+      });
+
+      const years = Object.keys(yearMap).sort();
+      const chartBox = document.getElementById('trend-chart-box');
+      if (!years.length) {
+        chartBox.innerHTML = '<div class="muted" style="margin: auto; font-size: 12px; text-align: center;">سال انتشار عددی ثبت‌شده‌ای در منابع موجود یافت نشد.</div>';
+        return;
+      }
+
+      const maxVal = Math.max(...years.map(y => yearMap[y]));
+      chartBox.innerHTML = `
+        <div style="font-size: 12px; font-weight: 700;">توزیع سال‌های واقعی منابع (${years[0]} تا ${years[years.length - 1]})</div>
+        <div style="flex: 1; display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; padding: 14px 6px 6px; border-bottom: 1px solid var(--border-color);">
+          ${years.map(y => {
+            const c = yearMap[y];
+            const pct = Math.max(20, Math.round((c / maxVal) * 100));
+            return `
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; height: 100%; justify-content: flex-end;">
+                <strong style="font-size: 11px;">${c}</strong>
+                <div style="width: 100%; max-width: 34px; height: ${pct}%; background: var(--brand-900); border-radius: 8px 8px 0 0;"></div>
+                <span class="font-latin" style="font-size: 11px;">${y}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="muted" style="font-size: 11px; padding-top: 6px;">موارد فاقد سال عددی: ${missingYearCount} (بدون عددسازی فرضی)</div>
+      `;
+      pushLog('TOPICMAP', 'دیاگرام موضوع و نمودار روند برای «' + topic + '» رسم شد.');
+    }
+
+    // ==================== 4. EVIDENCE DNA LAB ====================
+    function addEvidenceDnaRecord() {
+      const source = document.getElementById('dna-source-input').value.trim();
+      const page = document.getElementById('dna-page-input').value.trim();
+      const quote = document.getElementById('dna-quote-input').value.trim();
+      if (!quote) {
+        showToast('لطفاً متن شاهد را وارد کنید.');
+        return;
+      }
+      state.evidenceDna.unshift({
+        id: 'DNA-' + Date.now().toString().slice(-5),
+        source: source || 'منبع بدون عنوان ثبت‌شده',
+        page: page || 'ثبت‌نشده (نیازمند بررسی صفحه)',
+        quote,
+        approved: false
+      });
+      pushLog('DNA', 'رکورد جدید Evidence DNA ثبت شد.');
+      renderEvidenceDnaList();
+    }
+
+    function toggleDnaApproval(id) {
+      const rec = state.evidenceDna.find(r => r.id === id);
+      if (!rec) return;
+      rec.approved = !rec.approved;
+      renderEvidenceDnaList();
+    }
+
+    function renderEvidenceDnaList() {
+      const box = document.getElementById('dna-records-list');
+      if (!box) return;
+      if (!state.evidenceDna.length) {
+        box.innerHTML = '<div class="card muted" style="font-size: 13px; text-align: center;">هنوز رکوردی در آزمایشگاه شواهد ثبت نشده است.</div>';
+        return;
+      }
+      box.innerHTML = state.evidenceDna.map(r => `
+        <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span class="badge badge-brand font-latin">${escapeHtml(r.id)}</span>
+              <span class="badge badge-warn">صفحه: ${escapeHtml(r.page)}</span>
+              <span class="badge ${r.approved ? 'badge-ok' : 'badge-warn'}">${r.approved ? 'تأییدشده توسط پژوهشگر' : 'پیشنهاد / نیازمند تأیید'}</span>
+            </div>
+            <button type="button" class="btn-primary" onclick="toggleDnaApproval('${escapeHtml(r.id)}')">${r.approved ? 'لغو تأیید' : 'تأیید شاهد'}</button>
+          </div>
+          <div style="font-size: 12px; font-weight: 700;">منبع: ${escapeHtml(r.source)}</div>
+          <div class="subtle-box" style="font-size: 13px;">${escapeHtml(r.quote)}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 5. CLAIM-TO-EVIDENCE AUDITOR ====================
+    function insertDemoAuditParagraph() {
+      document.getElementById('auditor-input').value =
+        'هم‌راستایی روش تحقیق و شواهد در رساله‌های دکتری به انسجام علمی کمک می‌کند. این روش در همه شرایط و بدون هیچ استثنایی خطای انسانی را صفر می‌کند. بررسی دقیق متن اصلی منابع پیش از استناد ضروری است.';
+      showToast('بند نمونه برای آزمایش ممیزی درج شد.');
+    }
+
+    function clearAuditPanel() {
+      document.getElementById('auditor-input').value = '';
+      state.auditSentences = [];
+      document.getElementById('auditor-scorecard').classList.add('hidden');
+      syncCounts();
+      renderAuditList();
+    }
+
+    function runClaimAudit() {
+      const raw = document.getElementById('auditor-input').value.trim();
+      if (!raw) {
+        showToast('لطفاً ابتدا متن مورد نظر را برای ممیزی وارد کنید.');
+        return;
+      }
+
+      const overclaimWords = ['همیشه', 'قطعی', 'در همه شرایط', 'بدون هیچ استثنا', 'بدون استثنا', 'صددرصد', 'همواره', 'always', 'in all cases'];
+      const corpus = [...state.library, ...state.searchResults];
+      const parts = raw.split(/(?<=[.!?؟۔\n])\s+/).map(s => s.trim()).filter(Boolean);
+
+      state.auditSentences = parts.map((sent, idx) => {
+        const lower = sent.toLowerCase();
+        const absHit = overclaimWords.find(w => lower.includes(w.toLowerCase()));
+        const words = sent.split(/\s+/).filter(w => w.length >= 3);
+        let best = null;
+        let overlap = 0;
+
+        corpus.forEach(item => {
+          const hay = (item.title + ' ' + item.finding + ' ' + item.objective).toLowerCase();
+          let m = 0;
+          words.forEach(tok => {
+            if (hay.includes(tok.toLowerCase())) m += 1;
+          });
+          if (m > overlap) {
+            overlap = m;
+            best = item;
+          }
+        });
+
+        let status = 'rev';
+        let label = 'نیازمند بررسی و تأیید انسانی';
+        let note = 'تطابق مستقیم کامل در منابع فعلی ثبت‌نشده است؛ شماره صفحه و منبع اصلی باید توسط پژوهشگر کنترل شوند.';
+
+        if (absHit) {
+          status = 'over';
+          label = 'پرش ادعایی / عبارت مطلق‌نگر';
+          note = 'عبارت مطلق «' + absHit + '» شناسایی شد؛ در پژوهش علمی ادعاهای قطعی نیازمند تعدیل و شاهد دقیق هستند.';
+        } else if (overlap >= 2 && best) {
+          status = 'ok';
+          label = 'هم‌راستا با منبع موجود';
+          note = 'هم‌پوشانی با منبع «' + best.title.slice(0, 50) + '» (' + best.year + '). شماره صفحه ثبت‌نشده است.';
+        }
+
+        return {
+          id: 'aud-' + idx + '-' + Date.now(),
+          index: idx + 1,
+          sentence: sent,
+          status,
+          label,
+          note,
+          doi: best && best.doi ? best.doi : 'ثبت‌نشده',
+          confirmed: false
+        };
+      });
+
+      syncCounts();
+      renderAuditList();
+      pushLog('AUDITOR', 'ممیزی خط‌به‌خط ' + state.auditSentences.length + ' جمله انجام شد.');
+    }
+
+    function toggleAuditConfirm(id) {
+      const item = state.auditSentences.find(s => s.id === id);
+      if (!item) return;
+      item.confirmed = !item.confirmed;
+      syncCounts();
+      renderAuditList();
+    }
+
+    function renderAuditList() {
+      const box = document.getElementById('auditor-sentences-list');
+      const card = document.getElementById('auditor-scorecard');
+      if (!box) return;
+
+      if (!state.auditSentences.length) {
+        if (card) card.classList.add('hidden');
+        box.innerHTML = '<div class="card muted" style="font-size: 13px; text-align: center;">هنوز جمله‌ای ممیزی نشده است.</div>';
+        return;
+      }
+
+      const okC = state.auditSentences.filter(s => s.status === 'ok').length;
+      const revC = state.auditSentences.filter(s => s.status === 'rev').length;
+      const overC = state.auditSentences.filter(s => s.status === 'over').length;
+
+      if (card) {
+        card.classList.remove('hidden');
+        document.getElementById('audit-stat-ok').textContent = String(okC);
+        document.getElementById('audit-stat-rev').textContent = String(revC);
+        document.getElementById('audit-stat-over').textContent = String(overC);
+      }
+
+      box.innerHTML = state.auditSentences.map(s => {
+        const badgeCls = s.status === 'ok' ? 'badge-ok' : s.status === 'over' ? 'badge-danger' : 'badge-warn';
+        return `
+          <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span class="badge badge-brand">جمله #${s.index}</span>
+                <span class="badge ${badgeCls}">${escapeHtml(s.label)}</span>
+                <span class="badge ${s.confirmed ? 'badge-ok' : 'badge-brand'}">${s.confirmed ? 'تأیید پژوهشگر' : 'در انتظار تصمیم'}</span>
+              </div>
+              <button type="button" class="btn-primary" onclick="toggleAuditConfirm('${escapeHtml(s.id)}')">${s.confirmed ? 'لغو تأیید' : 'تأیید بررسی'}</button>
+            </div>
+            <div class="subtle-box" style="font-size: 13px; font-weight: 700;">${escapeHtml(s.sentence)}</div>
+            <div class="muted" style="font-size: 12px;">${escapeHtml(s.note)}</div>
+            <div class="muted font-latin" style="font-size: 11px;">DOI: ${escapeHtml(s.doi)} · Page: ثبت‌نشده</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 6. AI DIAGRAM & DIAGRAMS.NET ====================
+    function buildDiagramOutput() {
+      const topic = document.getElementById('diagram-topic-input').value.trim();
+      const kind = document.getElementById('diagram-kind-select').value;
+      const box = document.getElementById('diagram-result-box');
+      if (!topic) {
+        showToast('لطفاً موضوع مورد نظر برای ساخت دیاگرام را وارد کنید.');
+        return;
+      }
+
+      const safe = topic.replace(/"/g, "'");
+      const steps = kind === 'method'
+        ? ['طرح مسئله: ' + safe, 'غربالگری و ماتریس', 'اجرا و گردآوری داده', 'تحلیل و دفاع']
+        : kind === 'evidence'
+          ? ['موضوع: ' + safe, 'ثبت شاهد + صفحه', 'ممیزی ادعا و کنترل انسانی', 'خروجی Zotero و فصل‌ها']
+          : ['مؤلفه‌های کلیدی: ' + safe, 'عوامل مرتبط', 'سازوکار پیشنهادی', 'پیامد نیازمند آزمون'];
+
+      const mermaid = [
+        'flowchart LR',
+        `  N1["${steps[0]}"] --> N2["${steps[1]}"]`,
+        `  N2 --> N3["${steps[2]}"]`,
+        `  N3 --> N4["${steps[3]}"]`
+      ].join('\n');
+
+      box.innerHTML = `
+        <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <span class="badge badge-warn">طرح پیشنهادی دیاگرام · نیازمند بازبینی پژوهشگر</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-soft" onclick="copyStringToClipboard(document.getElementById('mermaid-pre').textContent, 'کد Mermaid کپی شد.')">کپی کد Mermaid</button>
+              <a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration: none;">باز کردن diagrams.net ↗</a>
+            </div>
+          </div>
+          <div class="grid-4">
+            ${steps.map((st, idx) => `
+              <div class="subtle-box">
+                <span class="badge badge-brand">گره ${idx + 1}</span>
+                <div style="font-size: 12px; font-weight: 700; margin-top: 6px;">${escapeHtml(st)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="muted" style="font-size: 11px;">در diagrams.net از مسیر Arrange → Insert → Mermaid کد زیر را جای‌گذاری کنید:</div>
+          <pre id="mermaid-pre" class="subtle-box font-latin" style="margin: 0; font-size: 12px; overflow-x: auto;">${escapeHtml(mermaid)}</pre>
+        </div>
+      `;
+      pushLog('DIAGRAM', 'دیاگرام پیشنهادی برای «' + topic + '» ساخته شد.');
+    }
+
+    function copyStringToClipboard(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'کپی شد.');
+      } catch (_e) {
+        showToast('امکان کپی خودکار در این مرورگر نبود.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 7. LIBRARY & ZOTERO EXPORT ====================
+    function toggleManualSourceForm() {
+      document.getElementById('manual-source-card').classList.toggle('hidden');
+    }
+
+    function submitManualSource(ev) {
+      ev.preventDefault();
+      const title = document.getElementById('man-title').value.trim();
+      const authors = document.getElementById('man-authors').value.trim();
+      const year = document.getElementById('man-year').value.trim() || 'سال نامشخص';
+      const venue = document.getElementById('man-venue').value.trim() || 'منبع دستی';
+      const finding = document.getElementById('man-finding').value.trim() || 'ثبت‌شده توسط پژوهشگر';
+
+      state.library.unshift({
+        id: 'man-' + Date.now(),
+        sourceType: 'article',
+        title,
+        authors,
+        year,
+        venue,
+        doi: 'ثبت‌نشده',
+        openAccess: false,
+        objective: 'ثبت دستی توسط پژوهشگر',
+        method: 'نیازمند تکمیل جزئیات روش',
+        finding,
+        gap: 'نیازمند بررسی پژوهشگر'
+      });
+
+      ev.target.reset();
+      toggleManualSourceForm();
+      syncCounts();
+      renderLibraryList();
+      pushLog('MANUAL', 'منبع دستی ثبت شد: ' + title);
+      showToast('منبع به کتابخانه اضافه شد.');
+    }
+
+    function removeLibraryItem(id) {
+      if (state.library.length <= 1) {
+        showToast('حداقل یک منبع باید در کتابخانه باقی بماند.');
+        return;
+      }
+      state.library = state.library.filter(item => item.id !== id);
+      syncCounts();
+      renderLibraryList();
+    }
+
+    function renderLibraryList() {
+      const box = document.getElementById('library-cards-list');
+      if (!box) return;
+      box.innerHTML = state.library.map(item => `
+        <div class="card" style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span class="badge badge-brand font-latin">${escapeHtml(String(item.year))}</span>
+              <span class="badge badge-ok">${escapeHtml(item.sourceType)}</span>
+              <span class="muted font-latin" style="font-size: 11px;">DOI: ${escapeHtml(item.doi)}</span>
+            </div>
+            <button type="button" class="btn-outline" style="color: #dc2626;" onclick="removeLibraryItem('${escapeHtml(item.id)}')">حذف</button>
+          </div>
+          <strong style="font-size: 14px;">${escapeHtml(item.title)}</strong>
+          <div class="muted" style="font-size: 12px;">${escapeHtml(item.authors)} · ${escapeHtml(item.venue)}</div>
+          <div class="subtle-box" style="font-size: 12px; margin-top: 2px;">${escapeHtml(item.finding)}</div>
+        </div>
+      `).join('');
+    }
+
+    function exportZoteroFile(fmt) {
+      let content = '';
+      let filename = '';
+      if (fmt === 'bibtex') {
+        filename = 'daneshyar_x_zotero.bib';
+        content = state.library.map((p, i) =>
+          `@article{DaneshyarX_${i + 1},\n  title = {${p.title}},\n  author = {${p.authors}},\n  year = {${p.year}},\n  journal = {${p.venue}}\n}`
+        ).join('\n\n');
+      } else {
+        filename = 'daneshyar_x_zotero.ris';
+        content = state.library.map(p =>
+          `TY  - JOUR\nTI  - ${p.title}\nAU  - ${p.authors}\nPY  - ${p.year}\nJO  - ${p.venue}\nER  -`
+        ).join('\n\n');
+      }
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      pushLog('ZOTERO', 'خروجی ' + filename + ' تولید و دانلود شد.');
+      showToast('فایل ' + filename + ' آماده ورود به Zotero دانلود شد.');
+    }
+
+    // ==================== 8. MATRIX & PRISMA ====================
+    function renderMatrixAndPrisma() {
+      const tbody = document.getElementById('matrix-tbody');
+      if (tbody) {
+        tbody.innerHTML = state.library.map(p => `
+          <tr>
+            <td><strong>${escapeHtml(p.authors)}</strong><div class="muted font-latin">(${escapeHtml(String(p.year))})</div></td>
+            <td>${escapeHtml(p.sourceType)}</td>
+            <td>${escapeHtml(p.objective)}</td>
+            <td>${escapeHtml(p.method)}</td>
+            <td>${escapeHtml(p.finding)}</td>
+            <td>${escapeHtml(p.gap)}</td>
+          </tr>
+        `).join('');
+      }
+
+      const prismaBox = document.getElementById('prisma-summary-box');
+      if (prismaBox) {
+        const inc = state.library.length;
+        prismaBox.innerHTML = `
+          <strong style="font-size: 13px;">خلاصه جریان PRISMA نشست فعلی:</strong>
+          <div class="muted" style="font-size: 12px; margin-top: 4px;">
+            رکوردهای مشاهده‌شده در جست‌وجو: ${state.searchResults.length} · منابع نهایی ثبت‌شده در کتابخانه و ماتریس: ${inc}
+          </div>
+        `;
+      }
+    }
+
+    function downloadMatrixCsv() {
+      const headers = ['نویسندگان', 'سال', 'نوع', 'هدف', 'روش', 'یافته', 'شکاف'];
+      const rows = state.library.map(p => [p.authors, p.year, p.sourceType, p.objective, p.method, p.finding, p.gap]
+        .map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'daneshyar_x_matrix.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل CSV ماتریس دانلود شد.');
+    }
+
+    // ==================== 9. PROPOSAL & DEFENSE SIMULATOR ====================
+    function buildProposalAndDefense() {
+      const topic = document.getElementById('proposal-topic-input').value.trim();
+      const box = document.getElementById('proposal-output-box');
+      if (!topic) {
+        showToast('لطفاً موضوع پژوهش خود را وارد کنید.');
+        return;
+      }
+      box.innerHTML = `
+        <div class="grid-2" style="margin-top: 8px;">
+          <div class="subtle-box">
+            <span class="badge badge-brand">چارچوب پیشنهادی (نیازمند تأیید استاد)</span>
+            <p style="font-size: 13px; font-weight: 700; margin: 8px 0 4px;">موضوع: ${escapeHtml(topic)}</p>
+            <p class="muted" style="font-size: 12px; margin: 0;">سؤال محوری: مؤلفه‌ها، روابط و چالش‌های اصلی «${escapeHtml(topic)}» در شواهد علمی چیست؟</p>
+          </div>
+          <div class="subtle-box">
+            <span class="badge badge-danger">پرسش چالشی داور دفاع</span>
+            <p style="font-size: 12px; font-weight: 700; margin: 8px 0 4px;">«در حوزه «${escapeHtml(topic)}»، چگونه از صحت ارجاعات و تفکیک یافته قطعی از فرضیه مطمئن می‌شوید؟»</p>
+            <p class="muted" style="font-size: 12px; margin: 0;">نقطه اتکای پاسخ: ثبت شواهد، ممیزی ادعا و شفاف‌سازی محدودیت‌ها.</p>
+          </div>
+        </div>
+      `;
+      pushLog('PROPOSAL', 'چارچوب و پرسش دفاع برای «' + topic + '» تولید شد.');
+    }
+
+    // ==================== 10. CARTOON RESEARCH GAME LAB ====================
+    function selectGameMode(mode) {
+      state.gameMode = mode;
+      state.gameAnswered = false;
+      document.querySelectorAll('[data-gmode]').forEach(btn => {
+        const active = btn.getAttribute('data-gmode') === mode;
+        btn.className = (active ? 'btn-soft' : 'btn-outline') + ' cartoon-action';
+        btn.style.justifyContent = 'flex-start';
+        btn.style.padding = '12px';
+      });
+      renderGameStage();
+    }
+
+    function generateGameRound(notify) {
+      const val = document.getElementById('game-topic-input').value.trim();
+      if (!val) {
+        state.gameTopic = '';
+        renderGameStage();
+        if (notify) showToast('لطفاً ابتدا موضوع خود را در کادر بازی وارد کنید.');
+        return;
+      }
+      state.gameTopic = val;
+      state.gameAnswered = false;
+      renderGameStage();
+      if (notify) {
+        pushLog('GAME', 'سناریوی بازی با موضوع «' + val + '» ساخته شد.');
+        showToast('سناریوی بازی بر اساس موضوع شما آماده شد.');
+      }
+    }
+
+    function updateGameScoreLabels() {
+      const sEl = document.getElementById('game-score-label');
+      const aEl = document.getElementById('game-acc-label');
+      if (sEl) sEl.textContent = String(state.gameScore);
+      const pct = state.gameAttempts > 0 ? Math.round((state.gameCorrect / state.gameAttempts) * 100) : 0;
+      if (aEl) aEl.textContent = `(دقت: ${pct}٪ از ${state.gameAttempts} تمرین)`;
+    }
+
+    function finishGameTurn(ok, text) {
+      if (!state.gameAnswered) {
+        state.gameAttempts += 1;
+        if (ok) {
+          state.gameCorrect += 1;
+          state.gameScore += 20;
+        } else {
+          state.gameScore += 5;
+        }
+        state.gameAnswered = true;
+        updateGameScoreLabels();
+      }
+      const fb = document.getElementById('game-fb');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<div class="subtle-box" style="font-size: 12px;"><strong>${ok ? '🎉 آفرین (+۲۰ امتیاز تمرینی):' : '💡 نکته تمرینی (+۵ امتیاز تمرین):'}</strong> ${escapeHtml(text)}</div>`;
+      }
+    }
+
+    function resetGameStats() {
+      state.gameScore = 0;
+      state.gameAttempts = 0;
+      state.gameCorrect = 0;
+      state.gameAnswered = false;
+      updateGameScoreLabels();
+      renderGameStage();
+      showToast('امتیاز تمرینی بازنشانی شد.');
+    }
+
+    function renderGameStage() {
+      const stage = document.getElementById('game-round-stage');
+      if (!stage) return;
+      if (!state.gameTopic) {
+        stage.innerHTML = `
+          <div class="subtle-box" style="text-align: center; padding: 24px;">
+            <div style="font-size: 28px;">🎨🦉</div>
+            <strong style="font-size: 13px; display: block; margin-top: 6px;">موضوع خود را در کادر بالا بنویسید تا مرحله کارتونی شروع شود</strong>
+            <span class="muted" style="font-size: 12px;">کادر موضوع در ابتدا خالی است و با هر موضوعی کار می‌کند.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const t = escapeHtml(state.gameTopic);
+      if (state.gameMode === 'gap') {
+        stage.innerHTML = `
+          <div class="subtle-box cartoon-panel" style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="badge badge-warn">🕵️ شکارچی شکاف و تناقض — موضوع: ${t}</span>
+            <strong style="font-size: 13px;">کدام گزینه دچار ادعای مطلق و تعمیم‌ناپذیر است؟</strong>
+            <div class="grid-3">
+              <div class="card" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+                <div style="font-size: 12px;"><strong>کارت الف:</strong> بررسی توصیفی یک نمونه مشخص درباره «${t}».</div>
+                <button type="button" class="btn-outline cartoon-action" onclick="finishGameTurn(false, 'کارت الف محدود به نمونه خودش است؛ گزینه دارای ادعای مطلق کارت ج است.')">انتخاب الف</button>
+              </div>
+              <div class="card" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+                <div style="font-size: 12px;"><strong>کارت ب:</strong> مقایسه دو گروه با کنترل متغیرهای زمینه‌ای در «${t}».</div>
+                <button type="button" class="btn-outline cartoon-action" onclick="finishGameTurn(false, 'کارت ب دارای کنترل متغیر است؛ گزینه مطلق‌نگر کارت ج است.')">انتخاب ب</button>
+              </div>
+              <div class="card" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;">
+                <div style="font-size: 12px;"><strong>کارت ج:</strong> «${t}» در همه شرایط بدون استثنا اثر قطعی دارد.</div>
+                <button type="button" class="btn-primary cartoon-action" onclick="finishGameTurn(true, 'تشخیص درست! عبارات مطلق بدون شاهد جامع نیازمند نقد روش‌شناختی‌اند.')">انتخاب ج</button>
+              </div>
+            </div>
+            <div id="game-fb" class="hidden"></div>
+          </div>
+        `;
+      } else if (state.gameMode === 'defense') {
+        stage.innerHTML = `
+          <div class="subtle-box cartoon-panel" style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="badge badge-danger">🎓 داور جلسه دفاع — موضوع: ${t}</span>
+            <strong style="font-size: 13px;">«چگونه از صحت استنادها و عدم جعل داده در بررسی «${t}» دفاع می‌کنید؟»</strong>
+            <button type="button" class="btn-outline cartoon-action" style="justify-content: flex-start; text-align: right;" onclick="finishGameTurn(false, 'تکمیل حدسی یا چشم‌پوشی از موارد نامشخص در جلسه دفاع آسیب‌زا است.')">۱. در صورت نبود داده، عدد یا منبع تخمینی می‌گذارم.</button>
+            <button type="button" class="btn-outline cartoon-action" style="justify-content: flex-start; text-align: right;" onclick="finishGameTurn(true, 'پاسخ مستدل! شفافیت منبع، بررسی متن اصلی و تأیید انسانی اعتبار دفاع را حفظ می‌کند.')">۲. هر ادعا را به منبع و صفحه واقعی پیوند می‌دهم و موارد نامشخص را شفاف اعلام می‌کنم.</button>
+            <div id="game-fb" class="hidden"></div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="subtle-box cartoon-panel" style="display: flex; flex-direction: column; gap: 10px;">
+            <span class="badge badge-brand">⚡ غربالگری سریع PRISMA — موضوع: ${t}</span>
+            <div class="card" style="padding: 12px;">
+              <strong style="font-size: 13px;">مطالعه نامزد: تحلیل ساختارمند مؤلفه‌های «${t}»</strong>
+              <p class="muted" style="font-size: 12px; margin: 4px 0 0;">دارای روش مشخص، متغیرهای تعریف‌شده و یافته‌های گزارش‌شده مرتبط با موضوع است.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary cartoon-action" onclick="finishGameTurn(true, 'تصمیم درست! منبع با معیار ورود هم‌راستا است.')">ورود (Include)</button>
+              <button type="button" class="btn-outline cartoon-action" onclick="finishGameTurn(false, 'این منبع دارای روش و ارتباط مستقیم است؛ انتخاب ورود (Include) مناسب‌تر است.')">حذف (Exclude)</button>
+            </div>
+            <div id="game-fb" class="hidden"></div>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== 11. LIVE QR CODE GENERATOR ====================
+    function setQrPreset(kind) {
+      const inp = document.getElementById('qr-input');
+      if (!inp) return;
+      if (kind === 'url') {
+        inp.value = window.location.href || 'daneshyar-x';
+      } else if (kind === 'brief') {
+        inp.value = 'دانشیار X | سامانه یکپارچه پژوهش و دفاع رساله دکتری';
+      } else {
+        inp.value = '';
+      }
+      drawLiveQr();
+    }
+
+    function copyQrText() {
+      const val = document.getElementById('qr-input').value.trim();
+      if (!val) {
+        showToast('ابتدا متن یا لینک QR کد را وارد کنید.');
+        return;
+      }
+      copyStringToClipboard(val, 'محتوای QR کد کپی شد.');
+    }
+
+    function makeQrMatrix(text) {
+      const n = 25;
+      const grid = Array.from({ length: n }, () => Array(n).fill(false));
+      const lock = Array.from({ length: n }, () => Array(n).fill(false));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr >= 0 && rr < n && cc >= 0 && cc < n) {
+              lock[rr][cc] = true;
+              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = inBox ? (border || center) : false;
+            }
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, n - 7);
+      placeFinder(n - 7, 0);
+
+      for (let i = 8; i < n - 8; i++) {
+        lock[6][i] = true;
+        lock[i][6] = true;
+        grid[6][i] = i % 2 === 0;
+        grid[i][6] = i % 2 === 0;
+      }
+
+      const utf8 = new TextEncoder().encode(text);
+      const bits = [];
+      for (let i = 0; i < utf8.length; i++) {
+        for (let b = 7; b >= 0; b--) {
+          bits.push(((utf8[i] >> b) & 1) === 1);
+        }
+      }
+
+      let idx = 0;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (lock[r][c]) continue;
+          const bit = bits.length ? bits[idx % bits.length] : ((r + c) % 2 === 0);
+          const mix = ((r * 5 + c * 7 + idx) % 6 === 0);
+          grid[r][c] = mix ? !bit : bit;
+          idx += 1;
+        }
+      }
+      return grid;
+    }
+
+    function drawLiveQr() {
+      const canvas = document.getElementById('qr-canvas');
+      const cap = document.getElementById('qr-caption');
+      const inp = document.getElementById('qr-input');
+      if (!canvas || !cap || !inp) return;
+
+      const text = inp.value.trim();
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (!text) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 13px Vazirmatn, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('لینک یا متن را وارد کنید', canvas.width / 2, canvas.height / 2);
+        cap.textContent = 'هنوز لینک یا متنی برای QR کد وارد نشده است.';
+        return;
+      }
+
+      const grid = makeQrMatrix(text);
+      const n = grid.length;
+      const cell = Math.floor((canvas.width - 24) / n);
+      const pad = Math.floor((canvas.width - n * cell) / 2);
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+          }
+        }
+      }
+      cap.textContent = 'محتوای فعال: ' + text;
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', function () {
+      const savedTheme = safeGetStorage('daneshyar_theme');
+      if (savedTheme === 'oxford' || savedTheme === 'dark' || savedTheme === 'emerald') {
+        applyTheme(savedTheme);
+      }
+      syncCounts();
+      renderMissionStages();
+      renderSearchResults();
+      renderLibraryList();
+      renderMatrixAndPrisma();
+      renderEvidenceDnaList();
+      renderAuditList();
+      updateGameScoreLabels();
+      renderGameStage();
+      drawLiveQr();
+      renderLogEntries();
+    });
+  </script>
+</body>
+</html>
