@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دانشیار X | سامانه یکپارچه پژوهش و رساله دکتری</title>
+  <title>همیار | دستیار هوشمند پژوهش</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -402,7 +402,7 @@
       color: #6ee7b7;
     }
 
-    /* ==================== HERO & PRESENTATION MODE ==================== */
+    /* ==================== HERO BANNER ==================== */
     .hero-banner {
       background: linear-gradient(215deg, var(--brand-900), var(--brand-800), var(--brand-950));
       color: #ffffff;
@@ -420,19 +420,6 @@
         justify-content: space-between;
         padding: 28px;
       }
-    }
-
-    body.presentation-mode .pres-hide {
-      display: none !important;
-    }
-
-    body.presentation-mode .main-content {
-      max-width: 1240px;
-      font-size: 16px;
-    }
-
-    body.presentation-mode .card h2 {
-      font-size: 22px;
     }
 
     /* ==================== CARTOON RESEARCH GAME STYLING ==================== */
@@ -562,18 +549,18 @@
 
   <div class="app-shell">
     <!-- ==================== RIGHT SIDEBAR NAVIGATION ==================== -->
-    <aside id="right-sidebar" class="right-sidebar pres-hide" aria-label="ناوبری دانشیار X">
+    <aside id="right-sidebar" class="right-sidebar pres-hide" aria-label="ناوبری همیار">
       <div>
         <div style="padding: 18px; border-bottom: 1px solid var(--border-color);">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 11px;">
-              <div style="width: 42px; height: 42px; border-radius: 14px; background: var(--brand-900); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex-shrink: 0;">د</div>
+              <div style="width: 42px; height: 42px; border-radius: 14px; background: var(--brand-900); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; flex-shrink: 0;">هـ</div>
               <div>
                 <div style="display: flex; align-items: center; gap: 6px;">
-                  <strong style="font-size: 16px; font-weight: 800;">دانشیار X</strong>
+                  <strong style="font-size: 16px; font-weight: 800;">همیار</strong>
                   <span class="badge badge-brand font-latin">PhD</span>
                 </div>
-                <div class="muted" style="font-size: 11px;">دستیار یکپارچه پژوهش و دفاع رساله</div>
+                <div class="muted" style="font-size: 11px;">دستیار هوشمند پژوهش</div>
               </div>
             </div>
             <button type="button" class="mobile-only-btn btn-outline" style="padding: 6px 10px;" onclick="toggleMobileNav(false)">✕</button>
@@ -618,7 +605,7 @@
             <span class="badge badge-brand font-latin">AI</span>
           </button>
 
-          <div class="muted" style="font-size: 11px; font-weight: 800; padding: 10px 10px 2px;">کتابخانه، دفاع، بازی و ارائه</div>
+          <div class="muted" style="font-size: 11px; font-weight: 800; padding: 10px 10px 2px;">مدیریت منابع و ابزارهای پژوهش</div>
           <button type="button" class="nav-btn" data-sec="library" onclick="openSection('library')">
             <span>📚 کتابخانه و Zotero</span>
             <span id="sidebar-lib-count" class="badge badge-brand">4</span>
@@ -631,13 +618,15 @@
             <span>🎓 چارچوب و شبیه‌ساز دفاع</span>
             <span class="badge badge-brand">دفاع</span>
           </button>
+          <button type="button" class="nav-btn" data-sec="intelligence" onclick="openSection('intelligence')">
+            <span>🧠 آزمایشگاه هوشمند پژوهش</span><span class="badge badge-brand">جدید</span>
+          </button>
+          <button type="button" class="nav-btn" data-sec="brain" onclick="openSection('brain')">
+            <span>✨ مغز هوشمند همیار</span><span class="badge badge-brand">AI</span>
+          </button>
           <button type="button" class="nav-btn" data-sec="game" onclick="openSection('game')">
             <span>🎨 بازی پژوهشی کارتونی</span>
             <span class="badge badge-warn">تمرین</span>
-          </button>
-          <button type="button" class="nav-btn" data-sec="presentation" onclick="openSection('presentation')">
-            <span>🎤 ارائه، Zotero و QR کد</span>
-            <span class="badge badge-ok font-latin">QR</span>
           </button>
         </div>
       </div>
@@ -666,56 +655,26 @@
         <div style="display: flex; align-items: center; gap: 10px;">
           <button type="button" class="mobile-only-btn btn-outline pres-hide" style="padding: 8px 12px;" onclick="toggleMobileNav(true)" aria-label="باز کردن منو">☰ منو</button>
           <div style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
-            <span class="muted">دانشیار X</span>
+            <span class="muted">همیار</span>
             <span class="muted">/</span>
             <strong id="top-section-title">کشف منابع علمی</strong>
           </div>
         </div>
 
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <button type="button" id="pres-toggle-btn" class="btn-soft" onclick="togglePresentationMode()">
-            <span>🖥️ حالت نمایش استاد</span>
-          </button>
-          <button type="button" class="btn-outline pres-hide" onclick="openSection('presentation')">
-            <span>📱 QR و افزونه Zotero</span>
-          </button>
           <button type="button" class="btn-outline pres-hide" onclick="openSection('library')">
             <span>کتابخانه (<span id="top-lib-count">4</span>)</span>
           </button>
         </div>
       </header>
 
-      <!-- Presentation Quick Bar -->
-      <div id="presentation-strip" class="hidden" style="background: var(--bg-subtle); border-bottom: 1px solid var(--border-color); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-        <span style="font-size: 12px; font-weight: 800;">حالت نمایش استاد فعال است — پرش سریع در جلسه ارائه:</span>
-        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('search')">۱. جست‌وجو</button>
-          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('topicmap')">۲. دیاگرام و روند</button>
-          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('auditor')">۳. ممیزی ادعا</button>
-          <button type="button" class="btn-outline" style="padding: 6px 11px;" onclick="openSection('diagrams')">۴. Draw.io</button>
-          <button type="button" class="btn-soft" style="padding: 6px 11px;" onclick="openSection('presentation')">۵. Zotero و QR</button>
-        </div>
-      </div>
-
       <main class="main-content">
         <!-- Compact Hero Banner -->
         <section class="hero-banner pres-hide">
-          <div style="max-width: 680px;">
-            <span class="badge" style="background: rgba(255,255,255,0.16); color: #fff; margin-bottom: 8px;">چرخه کامل تولید دانش · کنترل انسانی · ضدتوهم · Zotero و QR</span>
-            <h1 style="margin: 0 0 6px; font-size: 21px; font-weight: 800; line-height: 1.45;">
-              محیط کار پژوهشی دانشیار X؛ از ایده خام و کشف شواهد تا ممیزی ادعا و دفاع رساله
+          <div style="width:100%; text-align:center;">
+            <h1 style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.7;">
+              از پرسش تا کشف، از دانش تا نوآوری
             </h1>
-            <p style="margin: 0; font-size: 13px; color: rgba(255,255,255,0.88);">
-              تمام کادرهای موضوعی در حالت شروع خالی هستند تا هر پژوهشگر موضوع خودش را وارد کند و در هر گام تصمیم نهایی را بگیرد.
-            </p>
-          </div>
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;">
-            <button type="button" class="btn-primary" style="background: #ffffff; color: #122019;" onclick="openSection('presentation')">
-              <span>QR کد و راهنمای ارائه</span>
-            </button>
-            <button type="button" class="btn-outline" style="background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28);" onclick="exportZoteroFile('ris')">
-              <span>خروجی Zotero (RIS)</span>
-            </button>
           </div>
         </section>
 
@@ -933,7 +892,7 @@
               <select id="diagram-kind-select">
                 <option value="conceptual">چارچوب مفهومی و متغیرها</option>
                 <option value="method">فلوچارت روش‌شناسی پژوهش</option>
-                <option value="evidence">مسیر شواهد تا دفاع رساله</option>
+                <option value="evidence">مسیر شواهد تا پژوهش</option>
               </select>
             </div>
 
@@ -976,6 +935,18 @@
             </div>
 
             <div id="library-cards-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div><h3 style="margin:0; font-size:16px;">همگام‌سازی کتابخانه با Zotero</h3><p class="muted" style="font-size:12px; margin:4px 0 0;">انتقال منابع با قالب‌های استاندارد و قابل ورود به نرم‌افزار Zotero.</p></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn-primary" onclick="exportZoteroFile('ris')">دریافت RIS</button><button type="button" class="btn-soft" onclick="exportZoteroFile('bibtex')">دریافت BibTeX</button></div>
+            </div>
+            <div class="grid-3">
+              <div class="subtle-box"><strong>۱. دریافت خروجی</strong><p class="muted" style="font-size:12px;">منابع ذخیره‌شده را با فرمت RIS یا BibTeX دریافت کنید.</p></div>
+              <div class="subtle-box"><strong>۲. ورود به Zotero</strong><p class="muted" style="font-size:12px;">در Zotero از مسیر File → Import فایل خروجی را وارد کنید.</p></div>
+              <div class="subtle-box"><strong>۳. بازبینی ارجاعات</strong><p class="muted" style="font-size:12px;">عنوان، نویسنده، سال و شناسه DOI را با منبع اصلی تطبیق دهید.</p></div>
+            </div>
           </div>
         </section>
 
@@ -1025,8 +996,75 @@
           </div>
         </section>
 
+
+        <!-- ==================== 11. HAMYAR RESEARCH INTELLIGENCE LAB ==================== -->
+        <section id="sec-intelligence" class="panel-section hidden">
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div><span class="badge badge-brand">آزمایشگاه هوشمند همیار</span><h2 style="margin:8px 0 4px; font-size:18px;">تحلیل مقاله و استخراج شواهد از PDF</h2><p class="muted" style="font-size:12px; margin:0;">فایل PDF را انتخاب کنید تا متن آن در همین مرورگر استخراج شود. فایل به سرور ارسال نمی‌شود.</p></div>
+            <input id="hy-pdf-file" type="file" accept="application/pdf,.pdf" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn-primary" onclick="extractHamyarPdf()">استخراج متن مقاله</button><button type="button" class="btn-outline" onclick="clearHamyarPdf()">پاک‌سازی</button></div>
+            <div id="hy-pdf-status" class="subtle-box muted">هنوز فایلی انتخاب نشده است.</div>
+            <textarea id="hy-pdf-text" rows="8" placeholder="متن استخراج‌شده از PDF در این قسمت نمایش داده می‌شود..."></textarea>
+            <div class="grid-2"><div><label class="muted" for="hy-pdf-title">عنوان مقاله (اختیاری)</label><input id="hy-pdf-title" placeholder="عنوان مقاله" /></div><div><label class="muted" for="hy-pdf-doi">DOI (در صورت وجود)</label><input id="hy-pdf-doi" placeholder="10.xxxx/xxxxx" /></div></div>
+            <button type="button" class="btn-soft" onclick="saveExtractedPdfAsNote()">ذخیره متن استخراج‌شده در یادداشت پژوهشی</button>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <div><h2 style="margin:0; font-size:18px;">کاشف شکاف پژوهشی</h2><p class="muted" style="font-size:12px; margin:4px 0 0;">مقایسه کلیدواژه‌ها، روش‌ها و محدودیت‌های ثبت‌شده در کتابخانه برای پیشنهاد محورهای نیازمند بررسی بیشتر.</p></div>
+            <input id="hy-gap-topic" placeholder="موضوع یا مسئله پژوهش را وارد کنید..." />
+            <button type="button" class="btn-primary" onclick="scanHamyarResearchGaps()">تحلیل شکاف در منابع کتابخانه</button>
+            <div id="hy-gap-output" class="subtle-box muted">برای شروع، موضوع پژوهش را وارد کنید. نتیجه بر اساس منابع ذخیره‌شده و اطلاعات ثبت‌شده تولید می‌شود.</div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <div><h2 style="margin:0; font-size:18px;">مشاور روش تحقیق و تحلیل داده</h2><p class="muted" style="font-size:12px; margin:4px 0 0;">پیشنهاد اولیه روش بر اساس نوع پرسش پژوهش؛ تصمیم نهایی و تناسب روش باید توسط پژوهشگر بررسی شود.</p></div>
+            <textarea id="hy-method-question" rows="3" placeholder="پرسش یا هدف پژوهش خود را بنویسید..."></textarea>
+            <select id="hy-method-type"><option value="explore">شناخت و اکتشاف یک پدیده</option><option value="compare">مقایسه دو یا چند گروه / وضعیت</option><option value="relationship">بررسی رابطه یا اثر متغیرها</option><option value="experience">تجربه زیسته و معنای پدیده</option><option value="design">تدوین یا ارزیابی مدل / چارچوب</option></select>
+            <button type="button" class="btn-primary" onclick="adviseHamyarMethod()">دریافت پیشنهاد روش‌شناختی</button>
+            <div id="hy-method-output" class="subtle-box muted">پیشنهاد روش پس از ورود پرسش پژوهش نمایش داده می‌شود.</div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+            <div><h2 style="margin:0; font-size:18px;">بازبین نگارش علمی</h2><p class="muted" style="font-size:12px; margin:4px 0 0;">بررسی اولیه انسجام، ادعاهای مطلق، واژه‌های مبهم و نیاز به ارجاع؛ این ابزار منبع یا استناد تولید نمی‌کند.</p></div>
+            <textarea id="hy-writing-input" rows="6" placeholder="پاراگراف علمی خود را وارد کنید..."></textarea>
+            <button type="button" class="btn-primary" onclick="reviewHamyarWriting()">بررسی متن علمی</button>
+            <div id="hy-writing-output" class="subtle-box muted">متن برای بررسی وارد نشده است.</div>
+          </div>
+          <div class="subtle-box" style="margin-top:14px; font-size:12px;"><strong>شفافیت عملکرد:</strong> این ابزارهای داخلی، تحلیل‌های اولیه و قاعده‌محور انجام می‌دهند. برای تحلیل معنایی عمیق، خلاصه‌سازی مولد و داوری علمی پیشرفته باید سرویس هوش مصنوعی معتبر به سامانه متصل شود. هیچ نتیجه‌ای جایگزین بررسی متن اصلی و تأیید پژوهشگر نیست.</div>
+        </section>
+
         <!-- ==================== 10. CARTOON RESEARCH GAME LAB ==================== -->
-        <section id="sec-game" class="panel-section hidden">
+        
+        <!-- ==================== HAMYAR AI BRAIN ==================== -->
+        <section id="sec-brain" class="panel-section hidden">
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <span class="badge badge-brand">دستیار پژوهشی هوشمند</span>
+              <h2 style="margin:8px 0 4px;font-size:20px;">مغز هوشمند همیار</h2>
+              <p class="muted" style="font-size:13px;margin:0;">مرکز گفت‌وگوی پژوهشی برای تحلیل مسئله، بررسی مقالات، استخراج شکاف پژوهشی و کمک به تصمیم‌های روش‌شناختی.</p>
+            </div>
+            <div class="subtle-box" style="display:flex;flex-direction:column;gap:8px;">
+              <strong>اتصال امن به موتور هوش مصنوعی</strong>
+              <p class="muted" style="font-size:12px;margin:0;">برای پاسخ‌گویی واقعی، نشانی یک سرور واسط امن را وارد کنید. کلید API را در این صفحه یا کد HTML قرار ندهید؛ کلید باید فقط روی سرور نگهداری شود.</p>
+              <label for="hy-brain-endpoint" class="muted">نشانی API سرور شما</label>
+              <input id="hy-brain-endpoint" type="url" placeholder="https://your-domain.example/api/chat" />
+              <button type="button" class="btn-outline" onclick="saveHamyarBrainEndpoint()">ذخیره نشانی اتصال در همین مرورگر</button>
+              <div id="hy-brain-connection" class="muted" style="font-size:12px;">وضعیت: هنوز سرور هوش مصنوعی متصل نشده است.</div>
+            </div>
+            <div>
+              <label for="hy-brain-prompt" class="muted">پرسش یا مسئله پژوهشی</label>
+              <textarea id="hy-brain-prompt" rows="5" placeholder="مثلاً: بر اساس موضوع معماری انرژی‌پاسخ‌گوی بدنمند، متغیرهای مستقل و وابسته و مسیرهای نظری مرتبط را تحلیل کن..."></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button type="button" class="btn-primary" id="hy-brain-send" onclick="askHamyarBrain()">ارسال به مغز هوشمند</button>
+                <button type="button" class="btn-outline" onclick="clearHamyarBrain()">پاک‌سازی گفتگو</button>
+              </div>
+            </div>
+            <div id="hy-brain-answer" class="subtle-box" style="min-height:110px;white-space:pre-wrap;">پاسخ‌های دستیار پس از اتصال سرور در این قسمت نمایش داده می‌شوند. تا پیش از اتصال، این بخش صرفاً رابط کاربری است و پاسخ هوش مصنوعی تولید نمی‌کند.</div>
+            <div class="muted" style="font-size:11px;">الگوی پاسخ سرور: JSON شامل فیلد answer از نوع متن. برای تحلیل مقاله، متن استخراج‌شده از آزمایشگاه هوشمند را می‌توانید در پرسش خود وارد کنید. منابع و استنادها باید مستقل بررسی شوند.</div>
+          </div>
+        </section>
+
+<section id="sec-game" class="panel-section hidden">
           <div class="card cartoon-panel" style="display: flex; flex-direction: column; gap: 16px;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
               <div>
@@ -1061,85 +1099,7 @@
           </div>
         </section>
 
-        <!-- ==================== 11. PRESENTATION, ZOTERO EXTENSION & LIVE QR ==================== -->
-        <section id="sec-presentation" class="panel-section hidden">
-          <div class="card" style="display: flex; flex-direction: column; gap: 16px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-              <div>
-                <h2 style="margin: 0; font-size: 18px; font-weight: 800;">ارائه به استاد، راهنمای افزونه Zotero و QR کد زنده</h2>
-                <p class="muted" style="margin: 4px 0 0; font-size: 12px;">نکات نمایش زنده در جلسه ارائه، روش کار با افزونه Zotero و تولید QR کد قابل اسکن در صفحه.</p>
-              </div>
-              <button type="button" class="btn-primary" onclick="togglePresentationMode()">فعال‌سازی / خروج از حالت نمایش استاد</button>
-            </div>
-
-            <div class="grid-3">
-              <div class="subtle-box">
-                <strong style="font-size: 13px; color: var(--brand-800);">۱. نمایش شروع آزاد و بدون پیش‌فرض</strong>
-                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">ابتدا به استاد نشان دهید که تمام کادرهای موضوعی خالی هستند و با تایپ هر موضوع، جست‌وجو، دیاگرام و ممیزی به‌صورت زنده عمل می‌کنند.</p>
-              </div>
-              <div class="subtle-box">
-                <strong style="font-size: 13px; color: var(--brand-800);">۲. برجسته کردن اصل ضدتوهم و گیت انسانی</strong>
-                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">در بخش ممیزی ادعا و Evidence DNA نشان دهید سیستم به‌جای ساخت منبع یا شماره صفحه جعلی، خلأ سند و پرش ادعایی را شفاف اعلام می‌کند.</p>
-              </div>
-              <div class="subtle-box">
-                <strong style="font-size: 13px; color: var(--brand-800);">۳. همگام‌سازی Zotero و اشتراک QR کد</strong>
-                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">خروجی RIS یا BibTeX را به Zotero وارد کنید و با QR کد همین صفحه، لینک یا خلاصه ارائه را فوراً به استاد و حاضران بدهید.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Zotero Extension & Plugin Steps -->
-          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-              <h3 style="margin: 0; font-size: 16px; font-weight: 800;">راهنمای افزودن افزونه به Zotero و گردش کار کتابخانه‌ای</h3>
-              <div style="display: flex; gap: 8px;">
-                <button type="button" class="btn-primary" onclick="exportZoteroFile('ris')">خروجی RIS</button>
-                <button type="button" class="btn-soft" onclick="exportZoteroFile('bibtex')">خروجی BibTeX</button>
-              </div>
-            </div>
-
-            <div class="grid-3">
-              <div class="subtle-box">
-                <strong style="font-size: 13px;">گام ۱: نصب Zotero Connector در مرورگر</strong>
-                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">افزونه رسمی <strong>Zotero Connector</strong> را روی Chrome/Edge نصب کنید و نرم‌افزار Zotero Desktop را باز بگذارید تا منابع مستقیم به پوشه کتابخانه منتقل شوند.</p>
-              </div>
-              <div class="subtle-box">
-                <strong style="font-size: 13px;">گام ۲: ورود فایل RIS / BibTeX به Zotero</strong>
-                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">فایل خروجی گرفته از دانشیار X را در Zotero از مسیر <em>File → Import</em> وارد کنید تا عنوان، نویسنده، سال و نوع منبع ثبت شوند.</p>
-              </div>
-              <div class="subtle-box">
-                <strong style="font-size: 13px;">گام ۳: نصب افزونه‌های جانبی در Zotero</strong>
-                <p class="muted" style="margin: 6px 0 0; font-size: 12px;">در Zotero از مسیر <em>Tools → Plugins</em> افزونه‌های مدیریت PDF، حاشیه‌نویسی یا استخراج یادداشت را نصب کنید و صحت ارجاعات را بازبینی نمایید.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Live QR Code Generator -->
-          <div class="card">
-            <div class="grid-2" style="align-items: center;">
-              <div style="display: flex; flex-direction: column; gap: 12px;">
-                <h3 style="margin: 0; font-size: 16px; font-weight: 800;">QR کد زنده برای جلسه ارائه</h3>
-                <p class="muted" style="margin: 0; font-size: 12px;">لینک صفحه، آدرس مخزن/دمو یا متن خلاصه ارائه را وارد کنید تا QR کد اختصاصی در لحظه رسم شود (کاملاً مستقل و آفلاین-سازگار در کروم).</p>
-                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                  <button type="button" class="btn-outline" onclick="setQrPreset('url')">لینک فعلی صفحه</button>
-                  <button type="button" class="btn-outline" onclick="setQrPreset('brief')">معرفی دانشیار X</button>
-                  <button type="button" class="btn-outline" onclick="setQrPreset('empty')">خالی کردن کادر</button>
-                </div>
-                <input id="qr-input" type="text" value="" placeholder="لینک یا متن QR کد را اینجا بنویسید..." oninput="drawLiveQr()" />
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                  <button type="button" class="btn-primary" onclick="drawLiveQr()">به‌روزرسانی QR کد</button>
-                  <button type="button" class="btn-outline" onclick="copyQrText()">کپی متن/لینک</button>
-                </div>
-              </div>
-
-              <div class="subtle-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px;">
-                <canvas id="qr-canvas" width="220" height="220" style="width: 220px; height: 220px; max-width: 100%; background: #ffffff; border-radius: 14px; border: 1px solid var(--border-color);"></canvas>
-                <div id="qr-caption" class="muted" style="font-size: 11px; text-align: center; word-break: break-all;">هنوز لینک یا متنی برای QR کد وارد نشده است.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
+        </main>
     </div>
   </div>
 
@@ -1172,7 +1132,6 @@
       dirLang: 'fa',
       theme: 'emerald',
       section: 'search',
-      presentationMode: false,
       missionTitle: '',
       missionDone: [false, false, false, false],
       hasSearched: false,
@@ -1203,7 +1162,7 @@
           openAccess: false,
           objective: 'تبیین اصول طراحی پژوهش، تدوین پرسش‌ها و اعتبارسنجی ابزارها',
           method: 'چارچوب مرجع روش‌شناسی پژوهش',
-          finding: 'هم‌راستایی مسئله پژوهش، روش گردآوری داده و تحلیل شواهد ستون اصلی دفاع رساله است',
+          finding: 'هم‌راستایی مسئله پژوهش، روش گردآوری داده و تحلیل شواهد ستون اصلی پژوهش است',
           gap: 'کمبود الگوهای دیجیتال یکپارچه برای پیوند زنده شواهد و یادداشت‌های پژوهشی'
         },
         {
@@ -1244,8 +1203,8 @@
       gameCorrect: 0,
       gameAnswered: false,
       logs: [
-        { time: '09:00:01', tag: 'SYSTEM', text: 'دانشیار X آماده اجرا در Google Chrome با ورودی‌های خالی اولیه راه‌اندازی شد.' },
-        { time: '09:00:02', tag: 'ZOTERO', text: 'خروجی RIS / BibTeX، راهنمای افزونه Zotero و QR کد زنده فعال شدند.' },
+        { time: '09:00:01', tag: 'SYSTEM', text: 'همیار آماده اجرا در Google Chrome با ورودی‌های خالی اولیه راه‌اندازی شد.' },
+        { time: '09:00:02', tag: 'ZOTERO', text: 'خروجی RIS / BibTeX، راهنمای افزونه Zotero کد زنده فعال شدند.' },
         { time: '09:00:03', tag: 'GUARDRAIL', text: 'اصل عدم ساخت DOI یا شماره صفحه جعلی و تأیید انسانی فعال است.' }
       ]
     };
@@ -1309,7 +1268,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    // ==================== NAVIGATION, THEME, LANGUAGE & PRESENTATION ====================
+    // ==================== NAVIGATION, THEME & LANGUAGE ====================
     const sectionLabels = {
       mission: 'مرکز مأموریت و گیت‌ها',
       search: 'کشف منابع علمی',
@@ -1321,7 +1280,7 @@
       matrix: 'ماتریس مقایسه و PRISMA',
       proposal: 'چارچوب و شبیه‌ساز دفاع',
       game: 'بازی پژوهشی کارتونی',
-      presentation: 'ارائه، Zotero و QR کد'
+      intelligence: 'آزمایشگاه هوشمند پژوهش',
     };
 
     function openSection(secId) {
@@ -1345,7 +1304,6 @@
       if (secId === 'analysis') renderEvidenceDnaList();
       if (secId === 'auditor') renderAuditList();
       if (secId === 'game') renderGameStage();
-      if (secId === 'presentation') drawLiveQr();
 
       toggleMobileNav(false);
     }
@@ -1374,7 +1332,7 @@
         btn.style.borderRadius = '9px';
       });
 
-      safeSetStorage('daneshyar_theme', themeKey);
+      safeSetStorage('hamyar_theme', themeKey);
       pushLog('THEME', 'قالب بصری به «' + themeKey + '» تغییر کرد.');
     }
 
@@ -1386,19 +1344,6 @@
       if (btn) btn.textContent = state.dirLang === 'fa' ? 'EN' : 'فا';
       showToast(state.dirLang === 'fa' ? 'جهت صفحه به راست‌به‌چپ (RTL) تنظیم شد.' : 'Page direction switched to LTR.');
     }
-
-    function togglePresentationMode() {
-      state.presentationMode = !state.presentationMode;
-      document.body.classList.toggle('presentation-mode', state.presentationMode);
-      const strip = document.getElementById('presentation-strip');
-      if (strip) strip.classList.toggle('hidden', !state.presentationMode);
-      const btn = document.getElementById('pres-toggle-btn');
-      if (btn) {
-        btn.textContent = state.presentationMode ? '✕ خروج از حالت نمایش استاد' : '🖥️ حالت نمایش استاد';
-      }
-      pushLog('PRESENTATION', state.presentationMode ? 'حالت نمایش استاد فعال شد.' : 'حالت نمایش استاد غیرفعال شد.');
-    }
-
     function resetAllInputsCleanly() {
       const idsToClear = [
         'mission-input',
@@ -1411,7 +1356,6 @@
         'diagram-topic-input',
         'proposal-topic-input',
         'game-topic-input',
-        'qr-input'
       ];
       idsToClear.forEach(id => {
         const el = document.getElementById(id);
@@ -1420,7 +1364,6 @@
       state.hasSearched = false;
       state.searchResults = [];
       renderSearchResults();
-      drawLiveQr();
       pushLog('CLEAR', 'تمام کادرهای موضوعی و جست‌وجو خالی شدند.');
       showToast('تمام کادرهای ورودی خالی و آماده ورود موضوع جدید شدند.');
     }
@@ -2134,12 +2077,12 @@
       let content = '';
       let filename = '';
       if (fmt === 'bibtex') {
-        filename = 'daneshyar_x_zotero.bib';
+        filename = 'hamyar_zotero.bib';
         content = state.library.map((p, i) =>
           `@article{DaneshyarX_${i + 1},\n  title = {${p.title}},\n  author = {${p.authors}},\n  year = {${p.year}},\n  journal = {${p.venue}}\n}`
         ).join('\n\n');
       } else {
-        filename = 'daneshyar_x_zotero.ris';
+        filename = 'hamyar_zotero.ris';
         content = state.library.map(p =>
           `TY  - JOUR\nTI  - ${p.title}\nAU  - ${p.authors}\nPY  - ${p.year}\nJO  - ${p.venue}\nER  -`
         ).join('\n\n');
@@ -2195,7 +2138,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'daneshyar_x_matrix.csv';
+      a.download = 'hamyar_matrix.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2214,7 +2157,7 @@
       box.innerHTML = `
         <div class="grid-2" style="margin-top: 8px;">
           <div class="subtle-box">
-            <span class="badge badge-brand">چارچوب پیشنهادی (نیازمند تأیید استاد)</span>
+            <span class="badge badge-brand">چارچوب پیشنهادی (نیازمند تأیید پژوهشگر)</span>
             <p style="font-size: 13px; font-weight: 700; margin: 8px 0 4px;">موضوع: ${escapeHtml(topic)}</p>
             <p class="muted" style="font-size: 12px; margin: 0;">سؤال محوری: مؤلفه‌ها، روابط و چالش‌های اصلی «${escapeHtml(topic)}» در شواهد علمی چیست؟</p>
           </div>
@@ -2360,122 +2303,108 @@
       }
     }
 
-    // ==================== 11. LIVE QR CODE GENERATOR ====================
-    function setQrPreset(kind) {
-      const inp = document.getElementById('qr-input');
-      if (!inp) return;
-      if (kind === 'url') {
-        inp.value = window.location.href || 'daneshyar-x';
-      } else if (kind === 'brief') {
-        inp.value = 'دانشیار X | سامانه یکپارچه پژوهش و دفاع رساله دکتری';
-      } else {
-        inp.value = '';
-      }
-      drawLiveQr();
-    }
 
-    function copyQrText() {
-      const val = document.getElementById('qr-input').value.trim();
-      if (!val) {
-        showToast('ابتدا متن یا لینک QR کد را وارد کنید.');
-        return;
-      }
-      copyStringToClipboard(val, 'محتوای QR کد کپی شد.');
-    }
-
-    function makeQrMatrix(text) {
-      const n = 25;
-      const grid = Array.from({ length: n }, () => Array(n).fill(false));
-      const lock = Array.from({ length: n }, () => Array(n).fill(false));
-
-      const placeFinder = (r0, c0) => {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r;
-            const cc = c0 + c;
-            if (rr >= 0 && rr < n && cc >= 0 && cc < n) {
-              lock[rr][cc] = true;
-              const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-              const border = r === 0 || r === 6 || c === 0 || c === 6;
-              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-              grid[rr][cc] = inBox ? (border || center) : false;
-            }
-          }
+    // ==================== HAMYAR RESEARCH INTELLIGENCE TOOLS ====================
+    async function extractHamyarPdf() {
+      const input = document.getElementById('hy-pdf-file');
+      const status = document.getElementById('hy-pdf-status');
+      const output = document.getElementById('hy-pdf-text');
+      const file = input && input.files && input.files[0];
+      if (!file) { showToast('ابتدا یک فایل PDF انتخاب کنید.'); return; }
+      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) { showToast('فقط فایل PDF پشتیبانی می‌شود.'); return; }
+      status.textContent = 'در حال آماده‌سازی موتور استخراج PDF...';
+      try {
+        if (!window.pdfjsLib) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            script.onload = resolve; script.onerror = () => reject(new Error('بارگذاری کتابخانه PDF.js ناموفق بود.'));
+            document.head.appendChild(script);
+          });
         }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const data = new Uint8Array(await file.arrayBuffer());
+        const pdf = await window.pdfjsLib.getDocument({data}).promise;
+        let pages = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(content.items.map(x => x.str).join(' '));
+        }
+        output.value = pages.map((t,i) => `\n[صفحه ${i+1}]\n${t}`).join('\n');
+        document.getElementById('hy-pdf-title').value = file.name.replace(/\.pdf$/i,'');
+        status.textContent = `استخراج انجام شد: ${pdf.numPages} صفحه. کیفیت استخراج به ساختار PDF بستگی دارد؛ فایل‌های اسکن‌شده به OCR نیاز دارند.`;
+        showToast('متن PDF استخراج شد.');
+      } catch (e) { status.textContent = 'استخراج انجام نشد: ' + e.message; }
+    }
+    function clearHamyarPdf() {
+      ['hy-pdf-file','hy-pdf-text','hy-pdf-title','hy-pdf-doi'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+      document.getElementById('hy-pdf-status').textContent='هنوز فایلی انتخاب نشده است.';
+    }
+    function saveExtractedPdfAsNote() {
+      const title = document.getElementById('hy-pdf-title').value.trim() || 'متن استخراج‌شده از PDF';
+      const text = document.getElementById('hy-pdf-text').value.trim();
+      if (!text) { showToast('ابتدا متن PDF را استخراج کنید.'); return; }
+      state.notes = state.notes || [];
+      state.notes.unshift({id:'pdf-'+Date.now(),title,body:text.slice(0,30000),created:new Date().toISOString(),doi:document.getElementById('hy-pdf-doi').value.trim()});
+      safeSetStorage('hamyar_pdf_notes', JSON.stringify(state.notes));
+      showToast('متن استخراج‌شده در یادداشت‌های محلی این مرورگر ذخیره شد.');
+    }
+    function scanHamyarResearchGaps() {
+      const topic = document.getElementById('hy-gap-topic').value.trim();
+      const box = document.getElementById('hy-gap-output');
+      if (!topic) { showToast('موضوع پژوهش را وارد کنید.'); return; }
+      const corpus = [...(state.library || []), ...(state.searchResults || [])];
+      if (!corpus.length) { box.textContent='هنوز منبعی در کتابخانه یا نتایج جست‌وجو وجود ندارد. ابتدا منابع مرتبط را جست‌وجو و ذخیره کنید.'; return; }
+      const words = topic.toLowerCase().split(/[\s،,؛;:()]+/).filter(w=>w.length>2);
+      const scored = corpus.map(item => {
+        const blob = [item.title,item.objective,item.method,item.finding,item.gap,item.abstract].join(' ').toLowerCase();
+        const hits = words.filter(w=>blob.includes(w));
+        return {item,hits,score:hits.length};
+      }).sort((a,b)=>b.score-a.score);
+      const related = scored.filter(x=>x.score>0);
+      const gapTexts = related.map(x=>x.item.gap).filter(Boolean);
+      const methods = related.map(x=>x.item.method).filter(Boolean);
+      const repeated = [...new Set(gapTexts)];
+      const recs = [];
+      if (related.length < 3) recs.push('پوشش موضوعی محدود است؛ دامنه کلیدواژه‌ها و پایگاه‌های جست‌وجو را گسترش دهید.');
+      if (new Set(methods).size <= 1) recs.push('تنوع روش‌شناختی منابع کم است؛ امکان مقایسه رویکردهای کیفی، کمی و آمیخته را بررسی کنید.');
+      if (repeated.length) recs.push('محدودیت‌های ثبت‌شده در منابع مرتبط را به‌عنوان سرنخ شکاف بررسی کنید: ' + repeated.slice(0,3).join('؛ '));
+      recs.push('برای تأیید شکاف، متن کامل مطالعات جدید، بخش محدودیت‌ها و پیشنهادهای پژوهش‌های آتی را بررسی کنید؛ فراوانی کم در این کتابخانه به‌تنهایی اثبات شکاف علمی نیست.');
+      box.innerHTML = `<strong>گزارش اولیه برای: ${escapeHtml(topic)}</strong><p class="muted">${related.length} منبع از ${corpus.length} منبع موجود، دست‌کم با یکی از کلیدواژه‌های موضوع هم‌پوشانی داشت.</p><h4>منابع نزدیک</h4><ul>${related.slice(0,6).map(x=>`<li>${escapeHtml(x.item.title||'بدون عنوان')} — ${x.score} هم‌پوشانی واژگانی</li>`).join('') || '<li>هم‌پوشانی مستقیمی یافت نشد.</li>'}</ul><h4>سرنخ‌های قابل بررسی</h4><ul>${recs.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+    }
+    function adviseHamyarMethod() {
+      const q = document.getElementById('hy-method-question').value.trim();
+      const type = document.getElementById('hy-method-type').value;
+      const box = document.getElementById('hy-method-output');
+      if (!q) { showToast('پرسش یا هدف پژوهش را وارد کنید.'); return; }
+      const map = {
+        explore:['اکتشافی / توصیفی','مصاحبه نیمه‌ساختاریافته، مشاهده نظام‌مند یا تحلیل اسناد؛ نمونه‌گیری هدفمند و کدگذاری مرحله‌ای را بررسی کنید.'],
+        compare:['مقایسه‌ای','طرح مقایسه‌ای با تعریف روشن گروه‌ها، متغیرهای کنترل و معیارهای ورود؛ آزمون آماری بر اساس سطح سنجش و مفروضه‌ها انتخاب شود.'],
+        relationship:['همبستگی یا تبیینی','طرح همبستگی/تبیینی؛ عملیاتی‌سازی متغیرها، ابزار معتبر، حجم نمونه و کنترل متغیرهای مخدوش‌گر ضروری است.'],
+        experience:['کیفی پدیدارشناختی یا تفسیری','مصاحبه عمیق و تحلیل مضمون/پدیدارشناختی؛ کفایت اطلاعاتی و بازاندیشی پژوهشگر گزارش شود.'],
+        design:['پژوهش طراحی‌محور یا توسعه مدل','مرور نظام‌مند، استخراج مؤلفه‌ها، اعتبارسنجی خبرگانی و ارزیابی نمونه/مدل در بستر واقعی را در نظر بگیرید.']
       };
-
-      placeFinder(0, 0);
-      placeFinder(0, n - 7);
-      placeFinder(n - 7, 0);
-
-      for (let i = 8; i < n - 8; i++) {
-        lock[6][i] = true;
-        lock[i][6] = true;
-        grid[6][i] = i % 2 === 0;
-        grid[i][6] = i % 2 === 0;
-      }
-
-      const utf8 = new TextEncoder().encode(text);
-      const bits = [];
-      for (let i = 0; i < utf8.length; i++) {
-        for (let b = 7; b >= 0; b--) {
-          bits.push(((utf8[i] >> b) & 1) === 1);
-        }
-      }
-
-      let idx = 0;
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (lock[r][c]) continue;
-          const bit = bits.length ? bits[idx % bits.length] : ((r + c) % 2 === 0);
-          const mix = ((r * 5 + c * 7 + idx) % 6 === 0);
-          grid[r][c] = mix ? !bit : bit;
-          idx += 1;
-        }
-      }
-      return grid;
+      const m=map[type];
+      box.innerHTML=`<strong>پیشنهاد اولیه: ${m[0]}</strong><p>${m[1]}</p><p class="muted">پرسش ثبت‌شده: ${escapeHtml(q)}</p><p class="muted">پیش از انتخاب نهایی، پارادایم، سؤال‌ها، واحد تحلیل، دسترسی به داده و الزامات اخلاقی را با هم تطبیق دهید.</p>`;
     }
-
-    function drawLiveQr() {
-      const canvas = document.getElementById('qr-canvas');
-      const cap = document.getElementById('qr-caption');
-      const inp = document.getElementById('qr-input');
-      if (!canvas || !cap || !inp) return;
-
-      const text = inp.value.trim();
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      if (!text) {
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 13px Vazirmatn, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('لینک یا متن را وارد کنید', canvas.width / 2, canvas.height / 2);
-        cap.textContent = 'هنوز لینک یا متنی برای QR کد وارد نشده است.';
-        return;
-      }
-
-      const grid = makeQrMatrix(text);
-      const n = grid.length;
-      const cell = Math.floor((canvas.width - 24) / n);
-      const pad = Math.floor((canvas.width - n * cell) / 2);
-
-      ctx.fillStyle = '#0f172a';
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (grid[r][c]) {
-            ctx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
-          }
-        }
-      }
-      cap.textContent = 'محتوای فعال: ' + text;
+    function reviewHamyarWriting() {
+      const text = document.getElementById('hy-writing-input').value.trim();
+      const box = document.getElementById('hy-writing-output');
+      if (!text) { showToast('متن علمی را وارد کنید.'); return; }
+      const sentences = text.split(/[.!؟?؛]+/).map(x=>x.trim()).filter(Boolean);
+      const flags=[];
+      if (text.length < 250) flags.push('متن کوتاه است؛ برای ارزیابی انسجام پاراگراف، زمینه و نتیجه را کامل‌تر وارد کنید.');
+      if (/همیشه|هرگز|قطعاً|بدون شک|کاملاً|در همه شرایط/.test(text)) flags.push('عبارت مطلق‌نگر دیده شد؛ دامنه ادعا و شواهد پشتیبان را دقیق کنید.');
+      if (!/\([^)]*\d{4}[^)]*\)|\[\d+\]|doi\.org/i.test(text)) flags.push('الگوی ارجاع درون‌متنی آشکار نیست؛ ادعاهای برگرفته از منابع را با استناد واقعی پشتیبانی کنید.');
+      if (sentences.some(x=>x.length>450)) flags.push('دست‌کم یک جمله طولانی است؛ آن را به گزاره‌های کوتاه‌تر و دارای رابطه منطقی روشن تقسیم کنید.');
+      if (!/بنابراین|درنتیجه|ازاین‌رو|بااین‌حال|همچنین|درمقابل/.test(text)) flags.push('رابط‌های منطقی میان جمله‌ها را بررسی کنید تا پیوند استدلالی روشن‌تر شود.');
+      box.innerHTML=`<strong>گزارش بازبینی اولیه</strong><p>تعداد جمله‌های تشخیص‌داده‌شده: ${sentences.length} | تعداد نویسه: ${text.length}</p><ul>${(flags.length?flags:['در بررسی قاعده‌محور، هشدار آشکاری شناسایی نشد؛ صحت علمی و منابع باید جداگانه بررسی شوند.']).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul><p class="muted">این ابزار داوری معنایی یا راستی‌آزمایی منابع انجام نمی‌دهد و هیچ استنادی تولید نکرده است.</p>`;
     }
 
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', function () {
-      const savedTheme = safeGetStorage('daneshyar_theme');
+      const savedTheme = safeGetStorage('hamyar_theme');
       if (savedTheme === 'oxford' || savedTheme === 'dark' || savedTheme === 'emerald') {
         applyTheme(savedTheme);
       }
@@ -2488,9 +2417,54 @@
       renderAuditList();
       updateGameScoreLabels();
       renderGameStage();
-      drawLiveQr();
       renderLogEntries();
     });
-  </script>
+  
+    // ==================== HAMYAR AI BRAIN ====================
+    function saveHamyarBrainEndpoint() {
+      const endpoint = document.getElementById('hy-brain-endpoint').value.trim();
+      if (!endpoint) { showToast('ابتدا نشانی سرور را وارد کنید.'); return; }
+      try {
+        const u = new URL(endpoint);
+        if (u.protocol !== 'https:' && u.hostname !== 'localhost') throw new Error('HTTPS لازم است.');
+        localStorage.setItem('hy_brain_endpoint', endpoint);
+        document.getElementById('hy-brain-connection').textContent = 'نشانی سرور ذخیره شد؛ برای بررسی اتصال، یک پرسش ارسال کنید.';
+      } catch (e) {
+        document.getElementById('hy-brain-connection').textContent = 'نشانی معتبر نیست: ' + e.message;
+      }
+    }
+    async function askHamyarBrain() {
+      const endpoint = document.getElementById('hy-brain-endpoint').value.trim() || localStorage.getItem('hy_brain_endpoint') || '';
+      const prompt = document.getElementById('hy-brain-prompt').value.trim();
+      const output = document.getElementById('hy-brain-answer');
+      const button = document.getElementById('hy-brain-send');
+      if (!prompt) { output.textContent = 'ابتدا پرسش پژوهشی خود را بنویسید.'; return; }
+      if (!endpoint) { output.textContent = 'برای فعال شدن پاسخ هوشمند، ابتدا نشانی API سرور امن را وارد و ذخیره کنید. کلید API را در این صفحه وارد نکنید.'; return; }
+      button.disabled = true; output.textContent = 'در حال دریافت پاسخ از سرور هوش مصنوعی...';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: prompt, app: 'hamyar', language: 'fa' })
+        });
+        if (!response.ok) throw new Error('خطای سرور: ' + response.status);
+        const data = await response.json();
+        const answer = data.answer || data.reply || data.content;
+        if (!answer) throw new Error('سرور باید پاسخ را در فیلد answer برگرداند.');
+        output.textContent = answer;
+      } catch (e) {
+        output.textContent = 'اتصال ناموفق بود: ' + e.message + '\\n\\nبررسی کنید سرور فعال باشد، مسیر API درست باشد و CORS دامنه GitHub Pages را مجاز کرده باشد.';
+      } finally { button.disabled = false; }
+    }
+    function clearHamyarBrain() {
+      document.getElementById('hy-brain-prompt').value = '';
+      document.getElementById('hy-brain-answer').textContent = 'گفت‌وگو پاک شد. پرسش جدید خود را وارد کنید.';
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      const savedEndpoint = localStorage.getItem('hy_brain_endpoint');
+      if (savedEndpoint && document.getElementById('hy-brain-endpoint')) document.getElementById('hy-brain-endpoint').value = savedEndpoint;
+    });
+
+</script>
 </body>
 </html>
